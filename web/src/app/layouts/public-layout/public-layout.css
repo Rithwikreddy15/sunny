@@ -1,0 +1,9 @@
+.portal-navbar {
+  background: linear-gradient(90deg, #0f172a, #1d4ed8);
+}
+
+.portal-footer {
+  margin-top: 3rem;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}

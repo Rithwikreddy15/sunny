@@ -1,0 +1,47 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4">Admission Applications</h2>
+
+    @if (loading) {
+      <p class="text-center">Loading applications...</p>
+    } @else if (errorMessage) {
+      <p class="text-danger text-center">{{ errorMessage }}</p>
+    } @else {
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Remarks</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (app of applications; track app.id) {
+            <tr>
+              <td>{{ app.id }}</td>
+              <td>{{ app.student_name }}</td>
+              <td>{{ app.course_name }}</td>
+              <td>{{ app.application_status }}</td>
+              <td>{{ app.payment_status }}</td>
+              <td>{{ app.remarks }}</td>
+              <td>
+                <button class="btn btn-success btn-sm me-1" (click)="updateStatus(app, 'Approved')">Approve</button>
+                <button class="btn btn-danger btn-sm me-1" (click)="updateStatus(app, 'Rejected')">Reject</button>
+                <button class="btn btn-warning btn-sm" (click)="updateStatus(app, 'Waitlisted')">Waitlist</button>
+              </td>
+            </tr>
+          }
+          @if (applications.length === 0) {
+            <tr>
+              <td colspan="7" class="text-center">No applications found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

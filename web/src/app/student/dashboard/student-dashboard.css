@@ -1,0 +1,15 @@
+.panel-card {
+  border: 0;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+}
+
+.quick-card {
+  display: block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+  border-radius: 12px;
+  padding: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+}

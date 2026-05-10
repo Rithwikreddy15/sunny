@@ -1,0 +1,189 @@
+College Admission Management System - Full Architecture and Build Guide
+=====================================================================
+
+1) Project Structure
+--------------------
+Root:
+- backend/  -> Flask API + SQLAlchemy + MySQL
+- web/      -> Angular standalone frontend
+
+Backend key folders:
+- backend/models/       -> DB models (Student, Course, AdmissionApplication)
+- backend/controllers/  -> Business logic for each module
+- backend/routes/       -> API endpoint registration
+- backend/database/     -> db initialization (SQLAlchemy instance)
+- backend/config.py     -> MySQL/Flask config
+- backend/app.py        -> Flask app bootstrap and blueprint registration
+
+Frontend key folders:
+- web/src/app/core/        -> route guards and session/role control
+- web/src/app/shared/      -> reusable enterprise pages/widgets
+- web/src/app/layouts/     -> public and portal layouts
+- web/src/app/auth/        -> auth feature pages
+- web/src/app/student/     -> student portal pages
+- web/src/app/admin/       -> admin portal pages
+- web/src/app/services/    -> HTTP API services
+- web/src/app/components/  -> existing API-connected feature components
+- web/src/app/app.routes.ts -> role-based route map
+
+
+2) Current Completed Modules
+----------------------------
+Phase 1 - Student Management:
+- Register student
+- Student list
+- Edit student
+- Delete student
+- Search student
+- Pagination (5/10)
+- Student details page
+
+Phase 2 - Course Management:
+- Course model
+- Course CRUD APIs
+- Course registration page
+- Course listing page
+- Course edit page
+
+Phase 3 - Admission Application Module:
+- AdmissionApplication model with FK relations
+- Apply to course
+- Application listing
+- Approve / Reject / Waitlist status updates
+
+Phase 4 - Admin Dashboard (base):
+- Summary cards:
+  total_students, total_courses, total_applications, approved_applications
+
+Phase 5 - Basic Login System:
+- Student login
+- Admin register/login
+- Frontend session (localStorage) and logout
+
+Phase 6 - File Upload Module:
+- Upload API with validation (pdf/jpg/jpeg/png)
+- Document type support: Aadhaar, 10th Memo, 12th Memo, Photo, Signature
+- Student document listing
+- Angular multipart upload UI
+
+
+3) Database Model Design
+------------------------
+Student:
+- id, full_name, email, phone, password, gender, dob, category,
+  address, city, state, pincode, tenth_marks, twelfth_marks, created_at
+
+Course:
+- id, course_name, department, duration, fees, seats, eligibility,
+  description, created_at
+
+AdmissionApplication:
+- id, student_id(FK), course_id(FK), application_status,
+  application_date, payment_status, remarks
+
+Relationships:
+- One Student -> Many AdmissionApplication
+- One Course  -> Many AdmissionApplication
+
+
+4) API Endpoints
+----------------
+Students:
+- POST   /register
+- GET    /students
+- GET    /students/search?q=value
+- GET    /students/<id>
+- PUT    /students/<id>
+- DELETE /students/<id>
+
+Courses:
+- POST   /courses
+- GET    /courses
+- GET    /courses/<id>
+- PUT    /courses/<id>
+- DELETE /courses/<id>
+
+Applications:
+- POST   /applications
+- GET    /applications
+- GET    /applications/<id>
+- PUT    /applications/<id>
+- DELETE /applications/<id>
+
+Dashboard:
+- GET    /dashboard/summary
+
+
+5) Frontend Route Map (ERP Style)
+---------------------------------
+Public:
+- /                         -> Landing page
+- /student/login            -> Student login
+- /student/register         -> Student register
+- /admin/login              -> Admin login/register
+
+Student portal:
+- /student/dashboard
+- /student/apply-course
+- /student/applications
+- /student/documents
+
+Admin portal:
+- /admin/dashboard
+- /admin/students
+- /admin/courses
+- /admin/courses/register
+- /admin/courses/edit/:id
+- /admin/applications
+- /admin/reports
+
+
+6) Fresh Setup From Scratch
+---------------------------
+Backend setup:
+1. Open terminal:
+   cd backend
+2. Create venv:
+   python -m venv venv
+3. Activate:
+   venv\Scripts\activate
+4. Install deps:
+   pip install -r requirements.txt
+5. Set DB config in config.py (MySQL username/password/db)
+6. Run:
+   python app.py
+
+Frontend setup:
+1. Open terminal:
+   cd web
+2. Install packages:
+   npm install
+3. Run app:
+   ng serve
+4. Open:
+   http://localhost:4200
+
+
+7) Development Workflow (Professional)
+--------------------------------------
+For each new module:
+1. Design model and relationship
+2. Create backend CRUD APIs
+3. Validate API in Postman
+4. Add Angular service
+5. Build components + routes
+6. Add validation/error/loading states
+7. Build and test both backend/frontend
+
+
+8) Next Planned Modules
+-----------------------
+Phase 7: AI features
+Phase 8: Email system
+Phase 9: Notification system
+Phase 10: Payment module
+Phase 11: Advanced UI polish
+Phase 12: Reports (PDF/Excel)
+Phase 13: Filters & sorting
+Phase 14: Final showcase integration
+

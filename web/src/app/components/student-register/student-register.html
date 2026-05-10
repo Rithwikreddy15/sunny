@@ -1,0 +1,136 @@
+<div class="container mt-5">
+
+  <div class="card shadow p-4">
+
+    <h2 class="text-center mb-4">
+      Student Registration
+    </h2>
+
+    <form (ngSubmit)="registerStudent()">
+
+      <div class="mb-3">
+
+        <label>Full Name</label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="studentData.full_name"
+          name="full_name">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="studentData.email"
+          name="email">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Phone</label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="studentData.phone"
+          name="phone">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="studentData.password"
+          name="password">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Gender</label>
+
+        <select
+          class="form-control"
+          [(ngModel)]="studentData.gender"
+          name="gender">
+
+          <option value="">Select</option>
+
+          <option>Male</option>
+
+          <option>Female</option>
+
+        </select>
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>City</label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="studentData.city"
+          name="city">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>State</label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="studentData.state"
+          name="state">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>10th Marks</label>
+
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="studentData.tenth_marks"
+          name="tenth_marks">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>12th Marks</label>
+
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="studentData.twelfth_marks"
+          name="twelfth_marks">
+
+      </div>
+
+      <button class="btn btn-primary w-100">
+
+        Register Student
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

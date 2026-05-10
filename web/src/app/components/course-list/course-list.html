@@ -1,0 +1,48 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4">Course List</h2>
+
+    @if (loading) {
+      <p class="text-center">Loading courses...</p>
+    } @else if (errorMessage) {
+      <p class="text-danger text-center">{{ errorMessage }}</p>
+    } @else {
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Department</th>
+            <th>Duration</th>
+            <th>Fees</th>
+            <th>Seats</th>
+            <th>Eligibility</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (course of courses; track course.id) {
+            <tr>
+              <td>{{ course.id }}</td>
+              <td>{{ course.course_name }}</td>
+              <td>{{ course.department }}</td>
+              <td>{{ course.duration }}</td>
+              <td>{{ course.fees }}</td>
+              <td>{{ course.seats }}</td>
+              <td>{{ course.eligibility }}</td>
+              <td>
+                <a class="btn btn-warning btn-sm me-1" [routerLink]="['/courses/edit', course.id]">Edit</a>
+                <button class="btn btn-danger btn-sm" (click)="deleteCourse(course.id)">Delete</button>
+              </td>
+            </tr>
+          }
+          @if (courses.length === 0) {
+            <tr>
+              <td colspan="8" class="text-center">No courses found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

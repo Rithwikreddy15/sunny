@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4">Document Upload</h2>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label>Student</label>
+        <select class="form-select" [(ngModel)]="formData.student_id" name="student_id" (change)="onStudentChange()">
+          <option value="">Select student</option>
+          @for (student of students; track student.id) {
+            <option [value]="student.id">{{ student.full_name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label>Document Type</label>
+        <select class="form-select" [(ngModel)]="formData.document_type" name="document_type">
+          <option value="">Select type</option>
+          @for (docType of documentTypes; track docType) {
+            <option [value]="docType">{{ docType }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label>Choose File</label>
+        <input type="file" class="form-control" (change)="onFileChange($event)">
+      </div>
+    </div>
+
+    <button class="btn btn-primary mt-3" (click)="upload()">Upload Document</button>
+
+    <hr>
+
+    <h5>Uploaded Documents</h5>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>File Name</th>
+          <th>Uploaded At</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (doc of documents; track doc.id) {
+          <tr>
+            <td>{{ doc.id }}</td>
+            <td>{{ doc.document_type }}</td>
+            <td>{{ doc.file_name }}</td>
+            <td>{{ doc.uploaded_at }}</td>
+          </tr>
+        }
+        @if (documents.length === 0) {
+          <tr>
+            <td colspan="4" class="text-center">No documents found</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

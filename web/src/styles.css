@@ -1,0 +1,27 @@
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.table {
+  background: var(--bg-card);
+}
+
+.btn {
+  border-radius: 10px;
+}

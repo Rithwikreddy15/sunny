@@ -1,0 +1,11 @@
+<div class="row g-3">
+  <div class="col-md-3"><div class="metric-card"><h6>Total Students</h6><h3>{{ summary?.total_students || 0 }}</h3></div></div>
+  <div class="col-md-3"><div class="metric-card"><h6>Total Courses</h6><h3>{{ summary?.total_courses || 0 }}</h3></div></div>
+  <div class="col-md-3"><div class="metric-card"><h6>Total Applications</h6><h3>{{ summary?.total_applications || 0 }}</h3></div></div>
+  <div class="col-md-3"><div class="metric-card"><h6>Approved</h6><h3>{{ summary?.approved_applications || 0 }}</h3></div></div>
+</div>
+
+<div class="card mt-3 p-3">
+  <h5>Admission Analytics</h5>
+  <canvas id="admissionChart"></canvas>
+</div>

@@ -1,0 +1,27 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4">Student Details</h2>
+
+    @if (loading) {
+      <p class="text-center">Loading student details...</p>
+    } @else if (errorMessage) {
+      <p class="text-danger text-center">{{ errorMessage }}</p>
+    } @else if (student) {
+      <div class="row g-3">
+        <div class="col-md-6"><strong>ID:</strong> {{ student.id }}</div>
+        <div class="col-md-6"><strong>Full Name:</strong> {{ student.full_name }}</div>
+        <div class="col-md-6"><strong>Email:</strong> {{ student.email }}</div>
+        <div class="col-md-6"><strong>Phone:</strong> {{ student.phone }}</div>
+        <div class="col-md-6"><strong>Gender:</strong> {{ student.gender }}</div>
+        <div class="col-md-6"><strong>City:</strong> {{ student.city }}</div>
+        <div class="col-md-6"><strong>State:</strong> {{ student.state }}</div>
+        <div class="col-md-6"><strong>10th Marks:</strong> {{ student.tenth_marks }}</div>
+        <div class="col-md-6"><strong>12th Marks:</strong> {{ student.twelfth_marks }}</div>
+      </div>
+    }
+
+    <div class="mt-4">
+      <a class="btn btn-secondary" routerLink="/">Back to Home</a>
+    </div>
+  </div>
+</div>

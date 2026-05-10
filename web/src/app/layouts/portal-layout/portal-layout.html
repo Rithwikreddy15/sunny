@@ -1,0 +1,29 @@
+<div class="portal-wrapper">
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <div class="sidebar-brand">University ERP</div>
+    <button class="btn btn-sm btn-outline-light w-100 mb-3" (click)="sidebarCollapsed = !sidebarCollapsed">
+      {{ sidebarCollapsed ? 'Expand' : 'Collapse' }}
+    </button>
+    <nav class="d-flex flex-column gap-2">
+      @for (item of menu; track item.path) {
+        <a class="menu-link" [routerLink]="basePath + '/' + item.path">{{ item.label }}</a>
+      }
+      <button class="btn btn-danger btn-sm mt-2" (click)="logout()">Logout</button>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div>
+        <h5 class="m-0 text-capitalize">{{ role }} Portal</h5>
+        <small>Welcome back, {{ userName }}</small>
+      </div>
+    </header>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+    <footer class="page-footer">
+      <small>Admission ERP Dashboard</small>
+    </footer>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card shadow p-4">
+        <h3 class="text-center mb-3">Admin Register</h3>
+        <form (ngSubmit)="registerAdmin()">
+          <div class="mb-3">
+            <label>Name</label>
+            <input class="form-control" [(ngModel)]="registerData.name" name="name">
+          </div>
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" [(ngModel)]="registerData.email" name="register_email">
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" [(ngModel)]="registerData.password" name="register_password">
+          </div>
+          <button class="btn btn-success w-100">Register Admin</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow p-4">
+        <h3 class="text-center mb-3">Admin Login</h3>
+        <form (ngSubmit)="loginAdmin()">
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" [(ngModel)]="loginData.email" name="login_email">
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" [(ngModel)]="loginData.password" name="login_password">
+          </div>
+          <button class="btn btn-primary w-100">Login Admin</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
