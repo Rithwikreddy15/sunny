@@ -1,42 +1,125 @@
-<section class="hero-section">
-  <div class="container py-5">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-7">
-        <h1 class="display-5 fw-bold">University Admission ERP Portal</h1>
-        <p class="lead mt-3">
-          Manage admissions, applications, documents, and analytics in one professional platform.
-        </p>
-        <div class="d-flex flex-wrap gap-2 mt-4">
-          <a class="btn btn-primary btn-lg" routerLink="/student/register">Apply Now</a>
-          <a class="btn btn-outline-light btn-lg" routerLink="/student/login">Student Portal</a>
-          <a class="btn btn-light btn-lg" routerLink="/admin/login">Admin Portal</a>
+<section class="hero-section text-center position-relative" style="padding: 120px 0; background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(59,130,246,0.2)); overflow: hidden;">
+  <div class="container position-relative z-index-2">
+    <span class="badge bg-primary px-3 py-2 rounded-pill mb-4 shadow-sm" style="font-weight: 500; font-size: 0.9rem;">New Courses Available for 2026</span>
+    <h1 class="display-4 fw-bold mb-4">Master Your Future with<br><span class="text-primary">Online Course Registration</span></h1>
+    <p class="lead text-muted mb-5 mx-auto" style="max-width: 600px;">
+      Accelerate your career by enrolling in highly sought-after professional courses. Manage your profile, upload documents, and track approvals seamlessly.
+    </p>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a class="btn btn-primary btn-lg px-5 shadow" routerLink="/student/register" style="border-radius: 30px;">Get Started</a>
+      <a class="btn btn-outline-light btn-lg px-5" routerLink="/student/login" style="border-radius: 30px;">Student Login</a>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-n5 position-relative z-index-3">
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-3">
+      <div class="card shadow border-0 text-center py-4 bg-white text-dark rounded-4 h-100">
+        <h3 class="fw-bold text-primary mb-1">500+</h3>
+        <p class="text-muted mb-0 small text-uppercase fw-bold">Active Courses</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow border-0 text-center py-4 bg-white text-dark rounded-4 h-100">
+        <h3 class="fw-bold text-success mb-1">10k+</h3>
+        <p class="text-muted mb-0 small text-uppercase fw-bold">Happy Students</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow border-0 text-center py-4 bg-white text-dark rounded-4 h-100">
+        <h3 class="fw-bold text-warning mb-1">98%</h3>
+        <p class="text-muted mb-0 small text-uppercase fw-bold">Placement Rate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5 mt-5">
+  <div class="text-center mb-5">
+    <h6 class="text-primary fw-bold text-uppercase tracking-wide">Featured Programs</h6>
+    <h2 class="fw-bold">Popular Courses Right Now</h2>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: rgba(30,41,59,0.5);">
+        <div class="card-body p-4">
+          <span class="badge bg-primary mb-3">Software Engineering</span>
+          <h5 class="fw-bold">Full Stack Web Development</h5>
+          <p class="text-muted small mb-4">Learn React, Angular, Node, and Python to become a comprehensive web developer.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-bold">$499</h6>
+            <a routerLink="/student/register" class="text-primary fw-bold text-decoration-none">Enroll <i class="bi bi-arrow-right"></i></a>
+          </div>
         </div>
       </div>
-      <div class="col-lg-5">
-        <div class="glass-card p-4">
-          <h5>Admissions Open 2026</h5>
-          <p class="mb-1">Undergraduate and Postgraduate programs</p>
-          <small>Last date: 30 June 2026</small>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: rgba(30,41,59,0.5);">
+        <div class="card-body p-4">
+          <span class="badge bg-success mb-3">Data Science</span>
+          <h5 class="fw-bold">Machine Learning & AI</h5>
+          <p class="text-muted small mb-4">Master algorithms, neural networks, and deep learning with Python & PyTorch.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-bold">$599</h6>
+            <a routerLink="/student/register" class="text-primary fw-bold text-decoration-none">Enroll <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: rgba(30,41,59,0.5);">
+        <div class="card-body p-4">
+          <span class="badge bg-warning text-dark mb-3">Design</span>
+          <h5 class="fw-bold">UI/UX Masterclass</h5>
+          <p class="text-muted small mb-4">Build stunning, responsive, and accessible interfaces using Figma and CSS.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-bold">$299</h6>
+            <a routerLink="/student/register" class="text-primary fw-bold text-decoration-none">Enroll <i class="bi bi-arrow-right"></i></a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="container mt-4">
-  <div class="row g-3">
-    <div class="col-md-3"><div class="stat-card"><h4>12,500+</h4><p>Applications</p></div></div>
-    <div class="col-md-3"><div class="stat-card"><h4>145+</h4><p>Courses</p></div></div>
-    <div class="col-md-3"><div class="stat-card"><h4>98%</h4><p>Process Accuracy</p></div></div>
-    <div class="col-md-3"><div class="stat-card"><h4>24/7</h4><p>Portal Access</p></div></div>
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <h6 class="text-primary fw-bold text-uppercase tracking-wide">Why Choose Us</h6>
+    <h2 class="fw-bold">A Better Way to Learn</h2>
+  </div>
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="p-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h5 class="fw-bold">Secure Verification</h5>
+        <p class="text-muted small">Your documents and personal information are heavily encrypted and securely stored.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+          <i class="bi bi-lightning-charge"></i>
+        </div>
+        <h5 class="fw-bold">Instant Registration</h5>
+        <p class="text-muted small">Quick application review workflow that gets you into classes immediately upon approval.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning rounded-circle mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+          <i class="bi bi-file-earmark-pdf"></i>
+        </div>
+        <h5 class="fw-bold">Automated Offers</h5>
+        <p class="text-muted small">Generate branded, professional Offer Letters as soon as your registration is verified.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="container mt-5">
-  <h2 class="mb-3">Why choose our portal</h2>
-  <div class="row g-3">
-    <div class="col-md-4"><div class="feature-card"><h5>Role-Based Workflow</h5><p>Dedicated student and admin operations with secure access.</p></div></div>
-    <div class="col-md-4"><div class="feature-card"><h5>Real-Time Tracking</h5><p>Track application status, approvals, and document verification.</p></div></div>
-    <div class="col-md-4"><div class="feature-card"><h5>Analytics Dashboard</h5><p>Get admission insights and trends with visual reports.</p></div></div>
-  </div>
-</section>
+<footer class="text-center py-4 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+  <p class="text-muted small mb-0">&copy; 2026 Online Course Registration System. All rights reserved.</p>
+  <p class="text-muted small"><a routerLink="/admin/login" class="text-muted text-decoration-none">Admin Login</a></p>
+</footer>

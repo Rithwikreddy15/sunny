@@ -22,11 +22,27 @@ export class ApplicationList implements OnInit {
     this.loadApplications();
   }
 
+  get role(): string {
+    if (typeof window === 'undefined') return 'student';
+    const raw = window.localStorage.getItem('cams_user');
+    if (!raw) return 'student';
+    return JSON.parse(raw).role || 'student';
+  }
+
+  private getStudentId(): number | null {
+    if (typeof window === 'undefined') return null;
+    const raw = window.localStorage.getItem('cams_user');
+    if (!raw) return null;
+    const user = JSON.parse(raw);
+    return user.role === 'student' ? user.id : null;
+  }
+
   loadApplications() {
     this.loading = true;
     this.errorMessage = '';
 
-    this.applicationService.getApplications().subscribe({
+    const studentId = this.role === 'student' ? this.getStudentId() : undefined;
+    this.applicationService.getApplications(studentId ?? undefined).subscribe({
       next: (response: any) => {
         this.applications = Array.isArray(response) ? response : [];
         this.loading = false;
@@ -52,6 +68,24 @@ export class ApplicationList implements OnInit {
       },
       error: (error) => {
         alert(error.error?.message || 'Failed to update status');
+      }
+    });
+  }
+
+  downloadPdf(registrationId: number) {
+    this.applicationService.downloadRegistrationPdf(registrationId).subscribe({
+      next: (blob: Blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Registration_${registrationId}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      },
+      error: () => {
+        alert('Failed to download PDF');
       }
     });
   }

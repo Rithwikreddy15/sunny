@@ -1,0 +1,70 @@
+<div class="container mt-5">
+  <div class="card shadow-sm border-0 p-4">
+    <h2 class="fw-bold mb-3">Course Drop Request Review</h2>
+    <p class="text-muted mb-4">Review student drop requests and update the status.</p>
+
+    @if (message) {
+      <div class="alert alert-success">{{ message }}</div>
+    }
+    @if (error) {
+      <div class="alert alert-danger">{{ error }}</div>
+    }
+
+    @if (loading) {
+      <p>Loading drop requests...</p>
+    } @else {
+      @if (requests.length === 0) {
+        <div class="alert alert-info">No course drop requests are available at the moment.</div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Registration</th>
+                <th>Reason</th>
+                <th>Request Date</th>
+                <th>Status</th>
+                <th>Admin Remarks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (req of requests; track req.id) {
+                <tr>
+                  <td>{{ req.id }}</td>
+                  <td>{{ req.student_name }}</td>
+                  <td>{{ req.course_name }}</td>
+                  <td>{{ req.course_registration_id }}</td>
+                  <td>{{ req.reason }}</td>
+                  <td>{{ req.requested_at | date:'short' }}</td>
+                  <td>
+                    <span class="badge"
+                      [class.bg-warning]="req.status === 'Pending'"
+                      [class.bg-success]="req.status === 'Approved'"
+                      [class.bg-danger]="req.status === 'Rejected'">
+                      {{ req.status }}
+                    </span>
+                  </td>
+                  <td>
+                    <textarea class="form-control form-control-sm" [(ngModel)]="req.adminRemarks" rows="2" placeholder="Add remarks"></textarea>
+                  </td>
+                  <td>
+                    @if (req.status === 'Pending') {
+                      <button class="btn btn-success btn-sm mb-2 w-100" type="button" (click)="reviewRequest(req, 'Approved')">Approve</button>
+                      <button class="btn btn-danger btn-sm w-100" type="button" (click)="reviewRequest(req, 'Rejected')">Reject</button>
+                    } @else {
+                      <span class="text-muted small">Reviewed</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>

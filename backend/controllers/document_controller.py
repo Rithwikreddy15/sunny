@@ -10,7 +10,8 @@ from models.document_model import Document
 
 
 ALLOWED_EXTENSIONS = {'pdf', 'jpg', 'jpeg', 'png'}
-ALLOWED_DOCUMENT_TYPES = {'Aadhaar', '10th Memo', '12th Memo', 'Photo', 'Signature'}
+ALLOWED_DOCUMENT_TYPES = {'ID Proof', 'Passport Photo', 'Previous Qualification Certificate', '10th Certificate', '12th Certificate'}
+MAX_FILE_SIZE = 2 * 1024 * 1024 # 2MB
 
 
 def allowed_file(filename):
@@ -38,6 +39,16 @@ def upload_document():
         return jsonify({
             "success": False,
             "message": "Only pdf, jpg, jpeg, png files are allowed"
+        }), 400
+        
+    uploaded_file.seek(0, os.SEEK_END)
+    file_length = uploaded_file.tell()
+    uploaded_file.seek(0, 0)
+    
+    if file_length > MAX_FILE_SIZE:
+        return jsonify({
+            "success": False,
+            "message": "File size exceeds 2MB limit"
         }), 400
 
     student = Student.query.get(student_id)
@@ -81,17 +92,25 @@ def get_student_documents(student_id):
             "message": "Student not found"
         }), 404
 
-    documents = Document.query.filter_by(student_id=student_id).order_by(Document.id.desc()).all()
+    documents = Document.query.filter_by(
+        student_id=student_id).order_by(Document.id.desc()).all()
 
     response = []
     for doc in documents:
+        # Extract actual saved filename with UUID from file_path
+        saved_filename = os.path.basename(doc.file_path)
+
+        upload_time = (doc.uploaded_at.isoformat()
+                       if doc.uploaded_at else None)
+
         response.append({
             "id": doc.id,
             "student_id": doc.student_id,
             "document_type": doc.document_type,
             "file_name": doc.file_name,
             "file_path": doc.file_path,
-            "uploaded_at": doc.uploaded_at.isoformat() if doc.uploaded_at else None
+            "saved_filename": saved_filename,
+            "uploaded_at": upload_time
         })
 
     return jsonify(response), 200

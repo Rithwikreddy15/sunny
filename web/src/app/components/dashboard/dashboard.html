@@ -1,36 +1,66 @@
 <div class="container mt-5">
-  <h2 class="text-center mb-4">Admin Dashboard</h2>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">System Analytics</h2>
+    <span class="text-muted small"><i class="bi bi-clock me-1"></i>Live Updates</span>
+  </div>
 
   @if (loading) {
-    <p class="text-center">Loading dashboard...</p>
+  <p class="text-center my-5">Loading dashboard...</p>
   } @else if (errorMessage) {
-    <p class="text-danger text-center">{{ errorMessage }}</p>
+  <p class="text-danger text-center my-5">{{ errorMessage }}</p>
   } @else if (summary) {
-    <div class="row g-3">
-      <div class="col-md-3">
-        <div class="card text-bg-primary p-3">
-          <h6>Total Students</h6>
-          <h3>{{ summary.total_students }}</h3>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="card text-bg-success p-3">
-          <h6>Total Courses</h6>
-          <h3>{{ summary.total_courses }}</h3>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="card text-bg-warning p-3">
-          <h6>Total Applications</h6>
-          <h3>{{ summary.total_applications }}</h3>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="card text-bg-info p-3">
-          <h6>Approved Applications</h6>
-          <h3>{{ summary.approved_applications }}</h3>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card bg-white border-0 shadow-sm h-100 p-3 hover-lift border-start border-primary border-4">
+        <div class="card-body">
+          <h6 class="text-muted fw-bold text-uppercase mb-2">Total Students</h6>
+          <h2 class="fw-bold mb-0 text-dark">{{ summary.total_students }}</h2>
         </div>
       </div>
     </div>
+
+    <div class="col-md-4">
+      <div class="card bg-white border-0 shadow-sm h-100 p-3 hover-lift border-start border-warning border-4">
+        <div class="card-body">
+          <h6 class="text-muted fw-bold text-uppercase mb-2">Pending Approvals</h6>
+          <h2 class="fw-bold mb-0 text-dark">{{ summary.pending_registrations }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card bg-white border-0 shadow-sm h-100 p-3 hover-lift border-start border-info border-4">
+        <div class="card-body">
+          <h6 class="text-muted fw-bold text-uppercase mb-2">Total Courses</h6>
+          <h2 class="fw-bold mb-0 text-dark">{{ summary.total_courses }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-2">
+    <div class="col-md-6">
+      <div class="card bg-success bg-opacity-10 border-0 shadow-sm h-100 p-3">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-success fw-bold text-uppercase mb-2">Approved Reg.</h6>
+            <h2 class="fw-bold mb-0 text-success">{{ summary.approved_applications }}</h2>
+          </div>
+          <i class="bi bi-check-circle-fill text-success opacity-50" style="font-size: 3rem;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card bg-danger bg-opacity-10 border-0 shadow-sm h-100 p-3">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-danger fw-bold text-uppercase mb-2">Rejected Reg.</h6>
+            <h2 class="fw-bold mb-0 text-danger">{{ summary.rejected_registrations }}</h2>
+          </div>
+          <i class="bi bi-x-circle-fill text-danger opacity-50" style="font-size: 3rem;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
   }
 </div>

@@ -50,13 +50,7 @@
           <th>City</th>
 
           <th>State</th>
-
-          <th>10th</th>
-
-          <th>12th</th>
-
           <th>Actions</th>
-
         </tr>
 
       </thead>
@@ -80,11 +74,6 @@
             <td>{{ student.city }}</td>
 
             <td>{{ student.state }}</td>
-
-            <td>{{ student.tenth_marks }}</td>
-
-            <td>{{ student.twelfth_marks }}</td>
-
             <td>
               <a
                 class="btn btn-info btn-sm me-1"
@@ -112,7 +101,7 @@
 
         @if (paginatedStudents.length === 0) {
           <tr>
-            <td colspan="10" class="text-center">No students found</td>
+            <td colspan="8" class="text-center">No students found</td>
           </tr>
         }
 

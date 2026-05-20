@@ -10,19 +10,30 @@ export class AdmissionApplicationService {
   constructor(private http: HttpClient) {}
 
   createApplication(data: any) {
-    return this.http.post(`${this.baseUrl}/applications`, data);
+    return this.http.post(`${this.baseUrl}/registrations`, data);
   }
 
-  getApplications(studentId?: number) {
-    const query = studentId ? `?student_id=${studentId}` : '';
-    return this.http.get(`${this.baseUrl}/applications${query}`);
+  getApplications(studentId?: number, status?: string) {
+    const params: string[] = [];
+    if (studentId) {
+      params.push(`student_id=${studentId}`);
+    }
+    if (status) {
+      params.push(`registration_status=${encodeURIComponent(status)}`);
+    }
+    const query = params.length ? `?${params.join('&')}` : '';
+    return this.http.get(`${this.baseUrl}/registrations${query}`);
   }
 
   updateApplication(applicationId: number, data: any) {
-    return this.http.put(`${this.baseUrl}/applications/${applicationId}`, data);
+    return this.http.put(`${this.baseUrl}/registrations/${applicationId}`, data);
   }
 
   deleteApplication(applicationId: number) {
-    return this.http.delete(`${this.baseUrl}/applications/${applicationId}`);
+    return this.http.delete(`${this.baseUrl}/registrations/${applicationId}`);
+  }
+
+  downloadRegistrationPdf(registrationId: number) {
+    return this.http.get(`${this.baseUrl}/registrations/${registrationId}/pdf`, { responseType: 'blob' });
   }
 }

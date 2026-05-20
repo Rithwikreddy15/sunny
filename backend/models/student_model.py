@@ -18,8 +18,6 @@ class Student(db.Model):
 
     date_of_birth = db.Column(db.String(20))
 
-    category = db.Column(db.String(50))
-
     address = db.Column(db.Text)
 
     city = db.Column(db.String(100))
@@ -28,12 +26,27 @@ class Student(db.Model):
 
     pincode = db.Column(db.String(10))
 
-    tenth_marks = db.Column(db.Float)
+    school_name_10th = db.Column(db.String(200))
+    board_10th = db.Column(db.String(100))
+    year_10th = db.Column(db.String(10))
+    percentage_10th = db.Column(db.Float)
 
-    twelfth_marks = db.Column(db.Float)
+    college_name_12th = db.Column(db.String(200))
+    board_12th = db.Column(db.String(100))
+    year_12th = db.Column(db.String(10))
+    percentage_12th = db.Column(db.Float)
 
-    applications = db.relationship(
-        'AdmissionApplication',
+    additional_qualification = db.Column(db.String(200))
+
+    document_submission_status = db.Column(db.String(50), default='Pending')
+
+    registrations = db.relationship(
+        'CourseRegistration',
+        back_populates='student',
+        cascade='all, delete-orphan'
+    )
+    drop_requests = db.relationship(
+        'CourseDropRequest',
         back_populates='student',
         cascade='all, delete-orphan'
     )

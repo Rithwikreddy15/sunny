@@ -1,27 +1,117 @@
-<div class="row g-3">
-  <div class="col-lg-4">
-    <div class="card panel-card">
-      <div class="card-body">
-        <h5>Profile</h5>
-        <p class="mb-1">Student workflow center</p>
-        <small>Manage applications and documents</small>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-8">
-    <div class="card panel-card">
-      <div class="card-body">
-        <h5>Application Progress</h5>
-        <div class="progress mt-3" role="progressbar">
-          <div class="progress-bar bg-success" style="width: 65%">65%</div>
+<div class="row g-4 mb-4">
+  <div class="col-12">
+    <div class="card bg-primary text-white border-0 shadow-sm"
+      style="background: linear-gradient(135deg, var(--primary), var(--accent)) !important;">
+      <div class="card-body p-4 d-flex justify-content-between align-items-center">
+        <div>
+          <h3 class="fw-bold mb-1" style="color: white !important;">Welcome to the Course Portal</h3>
+          <p class="mb-0" style="color: rgba(255,255,255,0.8);">Complete your profile and enroll in industry-leading
+            courses.</p>
+        </div>
+        <div class="d-none d-md-block">
+          <i class="fs-1 bi bi-mortarboard-fill opacity-50"></i>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="row g-3 mt-2">
-  <div class="col-md-4"><a class="quick-card" routerLink="/student/apply-course">Apply Course</a></div>
-  <div class="col-md-4"><a class="quick-card" routerLink="/student/applications">Track Applications</a></div>
-  <div class="col-md-4"><a class="quick-card" routerLink="/student/documents">Upload Documents</a></div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-4">Registration Progress <span class="float-end text-primary">{{ progressPercentage
+            }}%</span></h5>
+
+        <div class="progress mb-4" style="height: 10px;">
+          <div class="progress-bar bg-success" role="progressbar" [style.width]="progressPercentage + '%'"></div>
+        </div>
+
+        <div class="d-flex align-items-center mb-3">
+          <div class="me-3">
+            <span class="badge rounded-circle p-2" [ngClass]="step1Completed ? 'bg-success' : 'bg-secondary'">
+              <i class="bi" [ngClass]="step1Completed ? 'bi-check' : 'bi-circle'"></i>
+            </span>
+          </div>
+          <div>
+            <h6 class="mb-0">Step 1: Profile & Education Details</h6>
+            <small class="text-muted">{{ step1Completed ? 'Completed' : 'Pending Update' }}</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-3">
+          <div class="me-3">
+            <span class="badge rounded-circle p-2" [ngClass]="step2Completed ? 'bg-success' : 'bg-secondary'">
+              <i class="bi" [ngClass]="step2Completed ? 'bi-check' : 'bi-circle'"></i>
+            </span>
+          </div>
+          <div>
+            <h6 class="mb-0">Step 2: Document Uploads</h6>
+            <small class="text-muted">{{ step2Completed ? 'Completed' : 'Pending Submission' }}</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <div class="me-3">
+            <span class="badge rounded-circle p-2" [ngClass]="step3Completed ? 'bg-success' : 'bg-secondary'">
+              <i class="bi" [ngClass]="step3Completed ? 'bi-check' : 'bi-circle'"></i>
+            </span>
+          </div>
+          <div>
+            <h6 class="mb-0">Step 3: Course Registration</h6>
+            <small class="text-muted">{{ step3Completed ? 'Completed' : 'Not Started' }}</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-4">Notifications</h5>
+        <div class="p-3 mb-2 rounded" style="background: rgba(59, 130, 246, 0.1);">
+          <small class="fw-bold text-primary d-block mb-1">New Courses Added!</small>
+          <small class="text-muted">Check out our new AI & Machine Learning bootcamp.</small>
+        </div>
+        <div class="p-3 rounded" style="background: rgba(16, 185, 129, 0.1);">
+          <small class="fw-bold text-success d-block mb-1">Reminder</small>
+          <small class="text-muted">Please upload your ID Proof to proceed.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (dropRequestMessage) {
+<div class="alert alert-info mb-4">{{ dropRequestMessage }}</div>
+}
+
+<h5 class="fw-bold mb-3">Quick Actions</h5>
+<div class="row g-3">
+  <div class="col-md-4">
+    <a class="card text-decoration-none shadow-sm h-100 quick-card" routerLink="/student/apply-course">
+      <div class="card-body text-center p-4">
+        <div class="mb-3"><span class="fs-2 text-primary">🎓</span></div>
+        <h6 class="fw-bold mb-0">Register Course</h6>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a class="card text-decoration-none shadow-sm h-100 quick-card" routerLink="/student/documents">
+      <div class="card-body text-center p-4">
+        <div class="mb-3"><span class="fs-2 text-primary">📄</span></div>
+        <h6 class="fw-bold mb-0">Upload Documents</h6>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a class="card text-decoration-none shadow-sm h-100 quick-card" routerLink="/student/applications">
+      <div class="card-body text-center p-4">
+        <div class="mb-3"><span class="fs-2 text-primary">📊</span></div>
+        <h6 class="fw-bold mb-0">My Registrations</h6>
+      </div>
+    </a>
+  </div>
 </div>

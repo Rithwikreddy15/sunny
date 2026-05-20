@@ -1,0 +1,39 @@
+<div class="position-fixed bottom-0 end-0 p-4" style="z-index: 1050;">
+  @if (isOpen) {
+    <div class="card shadow-lg border-0 rounded-4" style="width: 350px; margin-bottom: 20px; background: rgba(30,41,59,0.98); backdrop-filter: blur(10px);">
+      <div class="card-header bg-primary text-white border-0 rounded-top-4 d-flex justify-content-between align-items-center py-3">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-robot me-2"></i>Virtual Assistant</h6>
+        <button class="btn-close btn-close-white" style="font-size: 0.8rem;" (click)="toggleChat()"></button>
+      </div>
+      <div class="card-body chat-body p-3" #scrollMe style="height: 350px; overflow-y: auto;">
+        
+        @for (msg of messages; track msg) {
+          <div class="d-flex mb-3" [class.justify-content-end]="msg.sender === 'user'">
+            @if (msg.sender === 'bot') {
+              <div class="bg-primary bg-opacity-10 text-white border border-primary p-2 rounded-3 small me-4" style="max-width: 85%;">
+                {{ msg.text }}
+              </div>
+            } @else {
+              <div class="bg-primary text-white p-2 rounded-3 small ms-4 shadow-sm" style="max-width: 85%;">
+                {{ msg.text }}
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+      <div class="card-footer border-0 bg-transparent p-3">
+        <div class="input-group">
+          <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Type a message..." [(ngModel)]="query" (keyup.enter)="sendMessage()">
+          <button class="btn btn-primary" (click)="sendMessage()"><i class="bi bi-send"></i></button>
+        </div>
+      </div>
+    </div>
+  }
+  
+  <button class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center ms-auto hover-scale" 
+          style="width: 65px; height: 65px; font-size: 1.8rem;" 
+          (click)="toggleChat()">
+    <i class="bi" [class.bi-chat-dots-fill]="!isOpen" [class.bi-x-lg]="isOpen"></i>
+  </button>
+</div>

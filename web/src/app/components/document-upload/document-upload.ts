@@ -22,7 +22,10 @@ export class DocumentUpload implements OnInit {
     document_type: ''
   };
 
-  documentTypes = ['Aadhaar', '10th Memo', '12th Memo', 'Photo', 'Signature'];
+  alreadySubmitted: boolean = false;
+  submissionDate: any = null;
+
+  documentTypes = ['ID Proof', 'Passport Photo', 'Previous Qualification Certificate', '10th Certificate', '12th Certificate'];
 
   constructor(
     private studentService: StudentService,
@@ -30,6 +33,18 @@ export class DocumentUpload implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    if (typeof window !== 'undefined') {
+      const raw = window.localStorage.getItem('cams_user');
+      if (raw) {
+        const user = JSON.parse(raw);
+        if (user.role === 'student') {
+          this.formData.student_id = user.id;
+          this.onStudentChange();
+        }
+      }
+    }
+
+    // Load for admins
     this.studentService.getStudents().subscribe({
       next: (res: any) => this.students = Array.isArray(res) ? res : []
     });
@@ -47,8 +62,22 @@ export class DocumentUpload implements OnInit {
     }
 
     this.documentService.getStudentDocuments(id).subscribe({
-      next: (res: any) => this.documents = Array.isArray(res) ? res : [],
+      next: (res: any) => {
+        this.documents = Array.isArray(res) ? res : [];
+      },
       error: () => this.documents = []
+    });
+
+    this.studentService.getStudentById(id).subscribe({
+      next: (student: any) => {
+        if (student && student.document_submission_status === 'Submitted') {
+          this.alreadySubmitted = true;
+          // In real life we'd use a real date, fallback to now
+          this.submissionDate = new Date(); 
+        } else {
+          this.alreadySubmitted = false;
+        }
+      }
     });
   }
 
@@ -72,6 +101,27 @@ export class DocumentUpload implements OnInit {
       error: (error) => {
         alert(error.error?.message || 'Upload failed');
       }
+    });
+  }
+
+  get allDocumentsUploaded(): boolean {
+    if (!this.documents || this.documents.length === 0) return false;
+    const uploadedTypes = this.documents.map(d => d.document_type);
+    return this.documentTypes.every(type => uploadedTypes.includes(type));
+  }
+
+  submitDocuments() {
+    if (!this.allDocumentsUploaded) {
+      alert("Please upload all 5 required documents before submitting.");
+      return;
+    }
+    this.studentService.updateStudent(this.formData.student_id, { document_submission_status: 'Submitted' }).subscribe({
+      next: (res: any) => {
+        alert("All required documents uploaded and submitted successfully!");
+        this.alreadySubmitted = true;
+        this.submissionDate = new Date();
+      },
+      error: () => alert("Failed to submit documents")
     });
   }
 }

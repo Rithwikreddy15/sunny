@@ -13,11 +13,13 @@ import { StudentDashboard } from './student/dashboard/student-dashboard';
 import { StudentApplyCoursePage } from './student/apply-course/student-apply-course-page';
 import { StudentApplicationsPage } from './student/applications/student-applications-page';
 import { StudentDocumentsPage } from './student/documents/student-documents-page';
+import { StudentDropCoursePage } from './student/drop-course/student-drop-course-page';
 import { AdminDashboard } from './admin/dashboard/admin-dashboard';
 import { AdminStudentsPage } from './admin/students/admin-students-page';
 import { AdminCoursesPage } from './admin/courses/admin-courses-page';
 import { AdminCourseRegisterPage } from './admin/courses/admin-course-register-page';
 import { AdminApplicationsPage } from './admin/applications/admin-applications-page';
+import { AdminDropRequestsPage } from './admin/drop-requests/admin-drop-requests-page';
 import { AdminReportsPage } from './admin/reports/admin-reports-page';
 
 export const routes: Routes = [
@@ -40,6 +42,7 @@ export const routes: Routes = [
       { path: 'apply-course', component: StudentApplyCoursePage },
       { path: 'applications', component: StudentApplicationsPage },
       { path: 'documents', component: StudentDocumentsPage },
+      { path: 'drop-course', component: StudentDropCoursePage },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
@@ -53,6 +56,7 @@ export const routes: Routes = [
       { path: 'courses', component: AdminCoursesPage },
       { path: 'courses/register', component: AdminCourseRegisterPage },
       { path: 'applications', component: AdminApplicationsPage },
+      { path: 'drop-requests', component: AdminDropRequestsPage },
       { path: 'reports', component: AdminReportsPage },
       { path: 'courses/edit/:id', component: CourseEdit },
       { path: 'students/:id', component: StudentDetails },

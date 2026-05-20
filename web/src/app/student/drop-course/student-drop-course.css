@@ -1,0 +1,11 @@
+.table-responsive {
+  overflow-x: auto;
+}
+
+textarea.form-control {
+  min-height: 120px;
+}
+
+.btn-outline-primary {
+  min-width: 140px;
+}

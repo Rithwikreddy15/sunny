@@ -1,11 +1,55 @@
-<div class="row g-3">
-  <div class="col-md-3"><div class="metric-card"><h6>Total Students</h6><h3>{{ summary?.total_students || 0 }}</h3></div></div>
-  <div class="col-md-3"><div class="metric-card"><h6>Total Courses</h6><h3>{{ summary?.total_courses || 0 }}</h3></div></div>
-  <div class="col-md-3"><div class="metric-card"><h6>Total Applications</h6><h3>{{ summary?.total_applications || 0 }}</h3></div></div>
-  <div class="col-md-3"><div class="metric-card"><h6>Approved</h6><h3>{{ summary?.approved_applications || 0 }}</h3></div></div>
+<div class="row g-4 mb-4">
+  <div class="col-md-4 col-lg-2">
+    <div class="card bg-primary text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Students</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.total_students || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <div class="card bg-secondary text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Courses</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.total_courses || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <div class="card bg-info text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Registrations</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.total_applications || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <div class="card bg-warning text-dark shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Pending</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.pending_registrations || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <div class="card bg-success text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Approved</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.approved_applications || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <div class="card bg-danger text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Rejected</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.rejected_registrations || 0 }}</h3>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="card mt-3 p-3">
-  <h5>Admission Analytics</h5>
-  <canvas id="admissionChart"></canvas>
+<div class="card shadow-sm border-0 p-4">
+  <h5 class="fw-bold mb-4">Platform Registration Analytics</h5>
+  <canvas id="admissionChart" style="max-height: 400px;"></canvas>
 </div>

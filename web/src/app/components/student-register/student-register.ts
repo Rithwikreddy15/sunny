@@ -19,25 +19,25 @@ import { StudentService } from '../../services/student';
 export class StudentRegister {
 
   studentData = {
-
     full_name: '',
-
     email: '',
-
     phone: '',
-
     password: '',
-
     gender: '',
-
+    date_of_birth: '',
+    address: '',
     city: '',
-
     state: '',
-
-    tenth_marks: '',
-
-    twelfth_marks: ''
-
+    pincode: '',
+    school_name_10th: '',
+    board_10th: '',
+    year_10th: '',
+    percentage_10th: '',
+    college_name_12th: '',
+    board_12th: '',
+    year_12th: '',
+    percentage_12th: '',
+    additional_qualification: ''
   };
 
   constructor(private studentService: StudentService) {}
@@ -56,25 +56,25 @@ export class StudentRegister {
 
           // RESET FORM
           this.studentData = {
-
             full_name: '',
-
             email: '',
-
             phone: '',
-
             password: '',
-
             gender: '',
-
+            date_of_birth: '',
+            address: '',
             city: '',
-
             state: '',
-
-            tenth_marks: '',
-
-            twelfth_marks: ''
-
+            pincode: '',
+            school_name_10th: '',
+            board_10th: '',
+            year_10th: '',
+            percentage_10th: '',
+            college_name_12th: '',
+            board_12th: '',
+            year_12th: '',
+            percentage_12th: '',
+            additional_qualification: ''
           };
 
         },

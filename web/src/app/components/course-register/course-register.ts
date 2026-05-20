@@ -18,7 +18,7 @@ export class CourseRegister {
     duration: '',
     fees: '',
     seats: '',
-    eligibility: '',
+    instructor: '',
     description: ''
   };
 
@@ -34,7 +34,7 @@ export class CourseRegister {
           duration: '',
           fees: '',
           seats: '',
-          eligibility: '',
+          instructor: '',
           description: ''
         };
       },

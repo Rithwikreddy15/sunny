@@ -15,7 +15,7 @@ export class Dashboard implements OnInit {
   loading = false;
   errorMessage = '';
 
-  constructor(private dashboardService: DashboardService) {}
+  constructor(private dashboardService: DashboardService) { }
 
   ngOnInit(): void {
     this.loading = true;

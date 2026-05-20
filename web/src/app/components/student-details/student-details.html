@@ -1,27 +1,152 @@
 <div class="container mt-5">
-  <div class="card shadow p-4">
-    <h2 class="text-center mb-4">Student Details</h2>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Student Profile Review</h2>
+    <a class="btn btn-outline-secondary" routerLink="/admin/students"><i class="bi bi-arrow-left"></i> Back to List</a>
+  </div>
 
-    @if (loading) {
-      <p class="text-center">Loading student details...</p>
-    } @else if (errorMessage) {
-      <p class="text-danger text-center">{{ errorMessage }}</p>
-    } @else if (student) {
-      <div class="row g-3">
-        <div class="col-md-6"><strong>ID:</strong> {{ student.id }}</div>
-        <div class="col-md-6"><strong>Full Name:</strong> {{ student.full_name }}</div>
-        <div class="col-md-6"><strong>Email:</strong> {{ student.email }}</div>
-        <div class="col-md-6"><strong>Phone:</strong> {{ student.phone }}</div>
-        <div class="col-md-6"><strong>Gender:</strong> {{ student.gender }}</div>
-        <div class="col-md-6"><strong>City:</strong> {{ student.city }}</div>
-        <div class="col-md-6"><strong>State:</strong> {{ student.state }}</div>
-        <div class="col-md-6"><strong>10th Marks:</strong> {{ student.tenth_marks }}</div>
-        <div class="col-md-6"><strong>12th Marks:</strong> {{ student.twelfth_marks }}</div>
+  @if (loading) {
+  <p class="text-center my-5">Loading complete student profile...</p>
+  } @else if (errorMessage) {
+  <p class="text-danger text-center my-5">{{ errorMessage }}</p>
+  } @else if (student) {
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-white border-0 pt-4 pb-0">
+          <h5 class="fw-bold"><i class="bi bi-person me-2 text-primary"></i>Personal Details</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item px-0"><strong>Full Name:</strong> <span class="float-end">{{ student.full_name
+                }}</span></li>
+            <li class="list-group-item px-0"><strong>Email:</strong> <span class="float-end">{{ student.email }}</span>
+            </li>
+            <li class="list-group-item px-0"><strong>Phone:</strong> <span class="float-end">{{ student.phone }}</span>
+            </li>
+            <li class="list-group-item px-0"><strong>DOB:</strong> <span class="float-end">{{ student.date_of_birth
+                }}</span></li>
+            <li class="list-group-item px-0"><strong>Gender:</strong> <span class="float-end">{{ student.gender
+                }}</span></li>
+            <li class="list-group-item px-0"><strong>Address:</strong> <span class="float-end text-end"
+                style="max-width: 150px;">{{ student.address }}, {{ student.city }}, {{ student.state }} {{
+                student.pincode }}</span></li>
+          </ul>
+        </div>
       </div>
-    }
 
-    <div class="mt-4">
-      <a class="btn btn-secondary" routerLink="/">Back to Home</a>
+      <div class="card shadow-sm border-0 mt-4 h-100">
+        <div class="card-header bg-white border-0 pt-4 pb-0">
+          <h5 class="fw-bold"><i class="bi bi-book me-2 text-info"></i>Education Details</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item px-0"><strong class="d-block mb-1 text-muted">10th Standard</strong>
+              {{ student.school_name_10th }}<br>
+              {{ student.board_10th }} ({{ student.year_10th }}) - {{ student.percentage_10th }}%
+            </li>
+            <li class="list-group-item px-0"><strong class="d-block mb-1 text-muted">12th Standard</strong>
+              {{ student.college_name_12th }}<br>
+              {{ student.board_12th }} ({{ student.year_12th }}) - {{ student.percentage_12th }}%
+            </li>
+            @if (student.additional_qualification) {
+            <li class="list-group-item px-0"><strong>Additional:</strong> <span class="float-end">{{
+                student.additional_qualification }}</span></li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white border-0 pt-4 pb-0">
+          <h5 class="fw-bold"><i class="bi bi-folder me-2 text-warning"></i>Uploaded Documents</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>File Name</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (doc of documents; track doc.id) {
+                <tr>
+                  <td><span class="badge bg-secondary">{{ doc.document_type }}</span></td>
+                  <td>{{ doc.file_name }}</td>
+                  <td>
+                    <a href="http://127.0.0.1:5000/uploads/{{ doc.saved_filename }}" target="_blank"
+                      class="btn btn-sm btn-outline-primary">View</a>
+                  </td>
+                </tr>
+                }
+                @if (documents.length === 0) {
+                <tr>
+                  <td colspan="3" class="text-center text-muted py-3">No documents uploaded yet</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-0 pt-4 pb-0">
+          <h5 class="fw-bold"><i class="bi bi-journal-text me-2 text-success"></i>Course Registrations</h5>
+        </div>
+        <div class="card-body">
+          @for (reg of registrations; track reg.id) {
+          <div class="border rounded p-3 mb-3" [class.border-success]="reg.registration_status === 'Approved'"
+            [class.border-danger]="reg.registration_status === 'Rejected'">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="fw-bold mb-0">{{ reg.course_name }}</h6>
+              <span class="badge" [class.bg-warning]="reg.registration_status === 'Pending'"
+                [class.bg-success]="reg.registration_status === 'Approved'"
+                [class.bg-danger]="reg.registration_status === 'Rejected'">
+                {{ reg.registration_status }}
+              </span>
+            </div>
+            <p class="small text-muted mb-3">Submitted on: {{ reg.registration_date | date:'medium' }}</p>
+
+            @if (reg.remarks) {
+            <p class="small bg-light p-2 rounded"><strong>Admin Remarks:</strong> {{ reg.remarks }}</p>
+            }
+
+            @if (reg.registration_status === 'Pending') {
+            <div class="mb-3">
+              <label class="form-label small">Add Remarks</label>
+              <input type="text" class="form-control form-control-sm" [(ngModel)]="reg.tempRemarks"
+                placeholder="Optional comments...">
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-success btn-sm flex-grow-1"
+                (click)="reg.remarks = reg.tempRemarks; updateRegistrationStatus(reg, 'Approved')">Approve</button>
+              <button class="btn btn-danger btn-sm flex-grow-1"
+                (click)="reg.remarks = reg.tempRemarks; updateRegistrationStatus(reg, 'Rejected')">Reject</button>
+            </div>
+            } @else {
+            <div class="alert mt-3 mb-0 fw-bold text-center"
+              [class.alert-success]="reg.registration_status === 'Approved'"
+              [class.alert-danger]="reg.registration_status === 'Rejected'">
+              <i class="bi" [class.bi-check-circle-fill]="reg.registration_status === 'Approved'"
+                [class.bi-x-circle-fill]="reg.registration_status === 'Rejected'" class="me-2"></i>
+              {{ reg.registration_status === 'Approved' ? 'APPROVED SUCCESSFULLY' : 'REJECTED' }}
+            </div>
+            }
+          </div>
+          }
+          @if (registrations.length === 0) {
+          <div class="text-center text-muted py-3">No active registrations</div>
+          }
+        </div>
+      </div>
+
     </div>
   </div>
+  }
 </div>

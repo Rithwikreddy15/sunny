@@ -1,34 +1,144 @@
 <div class="container mt-5">
-  <div class="card shadow p-4">
-    <h2 class="text-center mb-4">Apply for Course</h2>
-
-    <form (ngSubmit)="applyCourse()">
-      <div class="mb-3">
-        <label>Select Student</label>
-        <select class="form-select" [(ngModel)]="formData.student_id" name="student_id">
-          <option value="">Select student</option>
-          @for (student of students; track student.id) {
-            <option [value]="student.id">{{ student.full_name }} ({{ student.email }})</option>
-          }
-        </select>
-      </div>
-
-      <div class="mb-3">
-        <label>Select Course</label>
-        <select class="form-select" [(ngModel)]="formData.course_id" name="course_id">
-          <option value="">Select course</option>
-          @for (course of courses; track course.id) {
-            <option [value]="course.id">{{ course.course_name }} - {{ course.department }}</option>
-          }
-        </select>
-      </div>
-
-      <div class="mb-3">
-        <label>Remarks</label>
-        <textarea class="form-control" rows="3" [(ngModel)]="formData.remarks" name="remarks"></textarea>
-      </div>
-
-      <button class="btn btn-primary w-100">Submit Application</button>
-    </form>
+  <div class="text-center mb-5">
+    <h2 class="fw-bold">Available Courses</h2>
+    <p class="text-muted">Select a professional course to enroll in. You can track your registration status later.</p>
   </div>
+
+  @if (!showForm) {
+  <div class="card shadow-sm border-0 p-4 mb-4 bg-light">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-bold mb-0 text-success">
+        <i class="bi bi-journal-check me-2"></i>Registered Courses
+      </h4>
+      <button class="btn btn-primary" (click)="showForm = true">
+        <i class="bi bi-plus-circle me-2"></i>Register Another Course
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle bg-white rounded shadow-sm">
+        <thead class="table-light">
+          <tr>
+            <th>Reg ID</th>
+            <th>Course Name</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reg of existingRegistrations; track reg.id) {
+          <tr>
+            <td class="fw-bold">#{{ reg.id }}</td>
+            <td>{{ reg.course_name }}</td>
+            <td>
+              <span class="badge" [class.bg-warning]="reg.registration_status === 'Pending'"
+                [class.bg-success]="reg.registration_status === 'Approved'"
+                [class.bg-danger]="reg.registration_status === 'Rejected'">
+                {{ reg.registration_status }}
+              </span>
+            </td>
+            <td>{{ reg.registration_date | date:'mediumDate' }}</td>
+            <td>
+              @if (reg.registration_status === 'Approved') {
+              <a [href]="'http://127.0.0.1:5000/api/applications/' + reg.id + '/pdf'" target="_blank"
+                class="btn btn-outline-success btn-sm fw-bold">
+                <i class="bi bi-file-earmark-pdf-fill me-1"></i>
+                Offer Letter
+              </a>
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+
+  @if (showForm) {
+  @if (!formData.student_id) {
+  <div class="mb-4 d-flex justify-content-center">
+    <div style="max-width: 400px; width: 100%;">
+      <label class="form-label fw-bold text-danger">
+        Select Student Profile (Admin Only)
+      </label>
+      <select class="form-select border-danger" [(ngModel)]="formData.student_id" name="student_id"
+        (change)="checkExistingRegistrations(formData.student_id)">
+        <option value="">-- Choose student --</option>
+        @for (student of students; track student.id) {
+        <option [value]="student.id">
+          {{ student.full_name }} ({{ student.email }})
+        </option>
+        }
+      </select>
+    </div>
+  </div>
+  }
+
+  <div class="row g-4">
+    @for (course of courses; track course.id) {
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm border-0 course-card" [class.border-2]="course.available_seats <= 0"
+        [class.border-danger]="course.available_seats <= 0">
+        <div class="card-body p-4 d-flex flex-column">
+          <div class="mb-3 d-flex justify-content-between">
+            <span class="badge bg-primary bg-opacity-10 text-primary
+                  px-3 py-2 rounded-pill">
+              {{ course.department }}
+            </span>
+            @if (course.available_seats <= 0) { <span class="badge bg-danger">Course Full</span>
+              }
+          </div>
+          <h4 class="fw-bold mb-3">{{ course.course_name }}</h4>
+          <p class="text-muted small mb-4 flex-grow-1">
+            {{ course.description }}
+          </p>
+
+          <ul class="list-unstyled small mb-4">
+            <li class="mb-2">
+              <i class="bi bi-clock text-primary me-2"></i>
+              <strong>Duration:</strong> {{ course.duration }}
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-cash text-success me-2"></i>
+              <strong>Fees:</strong> ${{ course.fees }}
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-person-workspace text-accent me-2">
+              </i>
+              <strong>Instructor:</strong> {{ course.instructor }}
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-people text-secondary me-2"></i>
+              <strong>Seats:</strong>
+              Total: {{ course.total_seats }} |
+              Available: {{ course.available_seats }} |
+              Filled: {{ course.filled_seats }}
+            </li>
+            @if (course.registration_deadline) {
+            <li>
+              <i class="bi bi-calendar-event text-warning me-2">
+              </i>
+              <strong>Deadline:</strong>
+              {{ course.registration_deadline | date:'short' }}
+            </li>
+            }
+          </ul>
+
+          <button class="btn w-100 py-2 fw-bold" [class.btn-primary]="course.available_seats > 0"
+            [class.btn-secondary]="course.available_seats <= 0" [disabled]="course.available_seats <= 0"
+            (click)="selectCourseAndApply(course.id)">
+            @if (course.available_seats > 0) {
+            Enroll Now
+            } @else {
+            Course Full
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
 </div>

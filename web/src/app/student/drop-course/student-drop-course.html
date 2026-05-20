@@ -1,0 +1,84 @@
+<div class="container mt-5">
+  <div class="card shadow-sm border-0 p-4">
+    <h2 class="fw-bold mb-3">Course Drop Requests</h2>
+    <p class="text-muted mb-4">Use this page to request a drop for any approved course registration.</p>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+    @if (successMessage) {
+      <div class="alert alert-success">{{ successMessage }}</div>
+    }
+
+    @if (loading) {
+      <p>Loading approved registrations...</p>
+    } @else {
+      @if (approvedRegistrations.length === 0) {
+        <div class="alert alert-info">No approved registrations found. You can request a course drop only after your registration is approved.</div>
+      } @else {
+        <div class="table-responsive mb-4">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Registration ID</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Registered On</th>
+                <th>Drop Request</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (registration of approvedRegistrations; track registration.id) {
+                <tr>
+                  <td>{{ registration.id }}</td>
+                  <td>{{ registration.course_name }}</td>
+                  <td><span class="badge bg-success">{{ registration.registration_status }}</span></td>
+                  <td>{{ registration.registration_date | date:'mediumDate' }}</td>
+                  <td>
+                    @if (dropRequestMap[registration.id]) {
+                      <span class="badge"
+                        [class.bg-warning]="dropRequestMap[registration.id].status === 'Pending'"
+                        [class.bg-danger]="dropRequestMap[registration.id].status === 'Rejected'"
+                        [class.bg-success]="dropRequestMap[registration.id].status === 'Approved'">
+                        {{ dropRequestMap[registration.id].status }}
+                      </span>
+                    } @else {
+                      <span class="text-muted">Not requested</span>
+                    }
+                  </td>
+                  <td>
+                    <button class="btn btn-outline-primary btn-sm" (click)="selectRegistration(registration)" type="button">
+                      Request Drop
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+
+    @if (selectedRegistration) {
+      <div class="card border-secondary shadow-sm p-4">
+        <h5 class="mb-3">Submit Drop Request</h5>
+        <div class="mb-3">
+          <label class="form-label">Course Name</label>
+          <input class="form-control" readonly value="{{ selectedRegistration.course_name }}" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Registration ID</label>
+          <input class="form-control" readonly value="{{ selectedRegistration.id }}" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Drop Reason</label>
+          <textarea class="form-control" rows="4" [(ngModel)]="reason" placeholder="Enter drop reason (min 10 characters)"></textarea>
+        </div>
+        <button class="btn btn-danger" [disabled]="submitting" type="button" (click)="submitDropRequest()">
+          @if (submitting) { Submitting... } @else { Request Course Drop }
+        </button>
+      </div>
+    }
+  </div>
+</div>

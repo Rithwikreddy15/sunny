@@ -35,35 +35,6 @@ def student_login():
     }), 200
 
 
-def admin_register():
-    data = request.get_json() or {}
-    name = (data.get('name') or '').strip()
-    email = (data.get('email') or '').strip()
-    password = data.get('password') or ''
-
-    if not name or not email or not password:
-        return jsonify({
-            "success": False,
-            "message": "Name, email and password are required"
-        }), 400
-
-    existing = Admin.query.filter_by(email=email).first()
-    if existing:
-        return jsonify({
-            "success": False,
-            "message": "Admin email already exists"
-        }), 400
-
-    admin = Admin(name=name, email=email, password=password)
-    db.session.add(admin)
-    db.session.commit()
-
-    return jsonify({
-        "success": True,
-        "message": "Admin registered successfully"
-    }), 201
-
-
 def admin_login():
     data = request.get_json() or {}
     email = (data.get('email') or '').strip()
@@ -75,20 +46,19 @@ def admin_login():
             "message": "Email and password are required"
         }), 400
 
-    admin = Admin.query.filter_by(email=email).first()
-    if not admin or admin.password != password:
+    if email == 'admin@gmail.com' and password == 'Admin@123':
         return jsonify({
-            "success": False,
-            "message": "Invalid credentials"
-        }), 401
+            "success": True,
+            "message": "Admin login successful",
+            "user": {
+                "id": 1,
+                "name": "Super Admin",
+                "email": "admin@gmail.com",
+                "role": "admin"
+            }
+        }), 200
 
     return jsonify({
-        "success": True,
-        "message": "Admin login successful",
-        "user": {
-            "id": admin.id,
-            "name": admin.name,
-            "email": admin.email,
-            "role": "admin"
-        }
-    }), 200
+        "success": False,
+        "message": "Invalid admin credentials"
+    }), 401

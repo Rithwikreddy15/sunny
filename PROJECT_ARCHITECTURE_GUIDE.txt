@@ -1,0 +1,83 @@
+===============================================================
+ONLINE COURSE REGISTRATION SYSTEM - ARCHITECTURE & CODE GUIDE
+===============================================================
+
+This document provides a clear, highly-detailed explanation of the system's architecture, 
+where exactly specific features are coded, and how the entire platform connects. You can 
+use this guide to answer any technical questions about how the project is built.
+
+---------------------------------------------------------------
+1. OVERALL SYSTEM ARCHITECTURE
+---------------------------------------------------------------
+The project follows a standard 3-Tier Architecture:
+* FRONTEND: Angular 17 (Stored in the /web folder). Handles the user interface, styling, and navigation.
+* BACKEND: Flask (Stored in the /backend folder). Handles the business logic, database queries, and API routes.
+* DATABASE: SQLite (Stored in /backend/instance/ams.db). Stores all application data securely.
+
+HOW THEY CONNECT:
+The Angular Frontend makes HTTP requests (using Angular's HttpClient in the /web/src/app/services folder) to the Flask Backend APIs (running on http://127.0.0.1:5000). The Backend then queries the SQLite database using SQLAlchemy and returns JSON data back to the Frontend.
+
+---------------------------------------------------------------
+2. HOW AND WHERE SPECIFIC FEATURES ARE IMPLEMENTED
+---------------------------------------------------------------
+
+A. HOW IS THE PDF INVOICE/RECEIPT AUTOMATICALLY GENERATED?
+Question: "If someone asks how the PDF is getting generated, where is the code?"
+Answer: The PDF is completely generated on the Backend using a Python library called "reportlab". 
+* Code Location: `backend/controllers/registration_controller.py`
+* Implementation Detail: Inside the controller, there is a function called `generate_pdf_buffer(registration_id)`. When the Angular frontend requests a PDF, this function retrieves the student's personal details and the course details from the database. It then uses ReportLab's "Canvas" to draw text and lines onto a PDF file in memory (a byte buffer). This buffer is then sent back to the Angular frontend via the `send_file()` Flask function with `mimetype='application/pdf'`.
+* Frontend Connection: In `web/src/app/components/application-list/application-list.ts`, the `downloadPdf()` function receives this binary blob and converts it into a browser download link automatically.
+
+B. HOW DOES THE ADMIN ACCESS AND VERIFY A STUDENT'S DETAILS?
+Question: "How do you implement the Admin viewing user details?"
+Answer: We built a dedicated "Single-Pane-of-Glass" component for the Admin.
+* Code Location (Frontend UI): `web/src/app/components/student-details/student-details.ts` and `.html`.
+* Code Location (Backend API): The frontend calls three separate backend endpoints:
+  1. `/students/<id>` (handled in `backend/controllers/student_controller.py`) - Gets the student's personal info.
+  2. `/documents/student/<id>` (handled in `backend/controllers/document_controller.py`) - Gets the uploaded documents.
+  3. `/registrations?student_id=<id>` (handled in `backend/controllers/registration_controller.py`) - Gets their registrations.
+* Implementation Detail: The Angular component uses `ActivatedRoute` to get the Student ID from the URL (e.g., `/admin/students/1`). It then fires off three parallel API requests to gather all the data. In the HTML file, we use Bootstrap grids (`col-lg-4` and `col-lg-8`) to show the Profile on the left and the Documents/Registrations on the right. 
+
+C. HOW DO YOU UPLOAD AND STORE DOCUMENTS?
+Question: "How do the document uploads work?"
+Answer: Documents are uploaded via a standard FormData request and saved directly to the server's hard drive.
+* Code Location (Frontend UI): `web/src/app/components/document-upload/document-upload.ts`
+* Code Location (Backend API): `backend/controllers/document_controller.py`
+* Implementation Detail: When a student selects a file, Angular binds it to a JavaScript `File` object. We append it to a `FormData` object and post it to the backend. The backend checks if the file extension is allowed (`ALLOWED_EXTENSIONS`), verifies the size (using `uploaded_file.tell()`), and saves the file into the `backend/uploads` folder. The database only stores the filename and the document type (e.g., "ID Proof").
+
+D. HOW IS SECURITY AND VALIDATION HANDLED?
+Question: "How do you make sure the data is valid?"
+Answer: We validate data on the server side before it touches the database.
+* Code Location: `backend/controllers/student_controller.py` (specifically inside the `register_student` function).
+* Implementation Detail: We use Python Regular Expressions (`re` library) to validate data.
+  - Phone: `re.match(r'^\d{10}$', phone)` ensures it is exactly 10 digits.
+  - Email: `re.match(r'^[\w\.-]+@[\w\.-]+\.\w+$', email)` ensures standard email formatting.
+  - Password: We enforce length >= 8, uppercase, lowercase, numbers, and special characters.
+  If any check fails, the backend immediately returns a `400 Bad Request` with an error message, which Angular displays via an `alert()`.
+
+---------------------------------------------------------------
+3. COMPONENT TO FEATURE MAPPING (ANGULAR)
+---------------------------------------------------------------
+If someone asks "Which component handles what?", here is the complete map:
+
+* /layouts/portal-layout/ -> The "Shell". This contains the sidebar, the top navigation, and manages whether the user is an Admin or a Student. It also holds the modern SaaS CSS.
+* /student-dashboard/ -> The main landing page for students showing their progress, welcome message, and notification cards.
+* /application-apply/ -> The "Register Course" page. It shows the grid of Course Cards and the "Enroll Now" button.
+* /application-list/ -> The "My Registrations" page. Shows a data table of all their course enrollments and provides the "Download PDF" button.
+* /document-upload/ -> Handles uploading the ID Proof, Passport Photo, and Qualification Certificate.
+* /admin-dashboard/ -> Shows platform analytics and a Chart.js bar graph of the system's overall metrics.
+
+---------------------------------------------------------------
+4. DATABASE MODELS (SQLAlchemy)
+---------------------------------------------------------------
+All tables are defined in `/backend/models/`.
+* Student: Stores user login credentials, demographic data (DOB, Address, Pincode).
+* Course: Stores the Course Name, Department, Instructor, Duration, Fees, and Seats.
+* CourseRegistration: The critical link between Student and Course. It tracks if the student's registration is Pending, Approved, or Rejected.
+* Document: Tracks the physical files uploaded to the server.
+
+---------------------------------------------------------------
+SUMMARY FOR INTERVIEWS / PRESENTATIONS
+---------------------------------------------------------------
+To summarize the project quickly: 
+"We built a robust, RESTful web application using Angular and Flask. We utilized a Service-Oriented Architecture on the frontend where Angular components handle the UI state and separate Angular Services manage the HTTP API calls. On the backend, we used Flask Blueprints to keep controllers modular, SQLAlchemy for safe database ORM interactions, and ReportLab for automated, dynamic PDF generation. The design system uses modern CSS glassmorphism and grid layouts for a premium user experience."

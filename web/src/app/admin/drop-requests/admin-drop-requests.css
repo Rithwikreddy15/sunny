@@ -1,0 +1,12 @@
+.table-responsive {
+  overflow-x: auto;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.btn-success, .btn-danger {
+  width: 100%;
+}

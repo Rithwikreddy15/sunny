@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-portal-layout',
@@ -9,10 +10,33 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
   templateUrl: './portal-layout.html',
   styleUrl: './portal-layout.css'
 })
-export class PortalLayout {
+export class PortalLayout implements OnInit {
   sidebarCollapsed = false;
+  showDropCourseMenu = false;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private http: HttpClient) {}
+
+  ngOnInit() {
+    const raw = typeof window !== 'undefined' ? window.localStorage.getItem('cams_user') : null;
+    if (raw) {
+      const user = JSON.parse(raw);
+      if (user.role === 'student' && user.id) {
+        this.checkApprovedRegistrations(user.id);
+      }
+    }
+  }
+
+  private checkApprovedRegistrations(studentId: number) {
+    const url = `http://127.0.0.1:5000/registrations?student_id=${studentId}&registration_status=Approved`;
+    this.http.get<any[]>(url).subscribe({
+      next: (data) => {
+        this.showDropCourseMenu = Array.isArray(data) && data.length > 0;
+      },
+      error: () => {
+        this.showDropCourseMenu = false;
+      }
+    });
+  }
 
   get role(): 'student' | 'admin' {
     if (typeof window === 'undefined') {
@@ -46,19 +70,31 @@ export class PortalLayout {
         { label: 'Dashboard', path: 'dashboard' },
         { label: 'Students', path: 'students' },
         { label: 'Courses', path: 'courses' },
-        { label: 'Applications', path: 'applications' },
+        { label: 'Registrations', path: 'applications' },
+        { label: 'Course Drop Requests', path: 'drop-requests' },
         { label: 'Reports', path: 'reports' },
         { label: 'Settings', path: 'dashboard' }
       ];
     }
 
-    return [
+    const studentMenu = [
       { label: 'Dashboard', path: 'dashboard' },
-      { label: 'Apply Course', path: 'apply-course' },
-      { label: 'Applications', path: 'applications' },
-      { label: 'Documents', path: 'documents' },
-      { label: 'Settings', path: 'dashboard' }
+      { label: 'Personal Details', path: 'dashboard' },
+      { label: 'Upload Documents', path: 'documents' },
+      { label: 'Register Course', path: 'apply-course' },
+      { label: 'My Registrations', path: 'applications' }
     ];
+
+    if (this.showDropCourseMenu) {
+      studentMenu.push({ label: 'Drop Course', path: 'drop-course' });
+    }
+
+    studentMenu.push(
+      { label: 'Notifications', path: 'dashboard' },
+      { label: 'Settings', path: 'dashboard' }
+    );
+
+    return studentMenu;
   }
 
   logout() {

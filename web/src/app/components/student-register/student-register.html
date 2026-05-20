@@ -76,51 +76,73 @@
       </div>
 
       <div class="mb-3">
-
-        <label>City</label>
-
-        <input
-          type="text"
-          class="form-control"
-          [(ngModel)]="studentData.city"
-          name="city">
-
+        <label>Date of Birth</label>
+        <input type="date" class="form-control" [(ngModel)]="studentData.date_of_birth" name="date_of_birth">
+      </div>
+      <div class="mb-3">
+        <label>Address</label>
+        <textarea class="form-control" [(ngModel)]="studentData.address" name="address"></textarea>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label>City</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.city" name="city">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label>State</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.state" name="state">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label>Pincode</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.pincode" name="pincode">
+        </div>
       </div>
 
-      <div class="mb-3">
-
-        <label>State</label>
-
-        <input
-          type="text"
-          class="form-control"
-          [(ngModel)]="studentData.state"
-          name="state">
-
+      <h4 class="mt-4 mb-3">Education Details</h4>
+      
+      <h6 class="fw-bold">10th Standard</h6>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>School Name</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.school_name_10th" name="school_name_10th">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Board</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.board_10th" name="board_10th">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Year of Passing</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.year_10th" name="year_10th">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Percentage (0-100)</label>
+          <input type="number" class="form-control" [(ngModel)]="studentData.percentage_10th" name="percentage_10th" min="0" max="100">
+        </div>
       </div>
 
-      <div class="mb-3">
-
-        <label>10th Marks</label>
-
-        <input
-          type="number"
-          class="form-control"
-          [(ngModel)]="studentData.tenth_marks"
-          name="tenth_marks">
-
+      <h6 class="fw-bold mt-3">12th Standard</h6>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>College Name</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.college_name_12th" name="college_name_12th">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Board</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.board_12th" name="board_12th">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Year of Passing</label>
+          <input type="text" class="form-control" [(ngModel)]="studentData.year_12th" name="year_12th">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Percentage (0-100)</label>
+          <input type="number" class="form-control" [(ngModel)]="studentData.percentage_12th" name="percentage_12th" min="0" max="100">
+        </div>
       </div>
 
-      <div class="mb-3">
-
-        <label>12th Marks</label>
-
-        <input
-          type="number"
-          class="form-control"
-          [(ngModel)]="studentData.twelfth_marks"
-          name="twelfth_marks">
-
+      <div class="mb-4">
+        <label>Additional Qualification (Optional)</label>
+        <input type="text" class="form-control" [(ngModel)]="studentData.additional_qualification" name="additional_qualification">
       </div>
 
       <button class="btn btn-primary w-100">

@@ -1,63 +1,99 @@
 <div class="container mt-5">
-  <div class="card shadow p-4">
-    <h2 class="text-center mb-4">Document Upload</h2>
+  <div class="card shadow-sm border-0 p-4">
+    @if (alreadySubmitted) {
+    <div class="text-center py-5">
+      <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+      <h2 class="fw-bold mt-3">Documents Submitted Successfully</h2>
+      <p class="text-muted">Your documents have been securely uploaded and submitted for administrative review.</p>
+      <span class="badge bg-success p-2 fs-6 mt-2">Status: Submitted</span>
+      @if (submissionDate) {
+      <p class="small text-muted mt-3">Submitted on: {{ submissionDate | date:'medium' }}</p>
+      }
+    </div>
+    } @else {
+    <h2 class="text-center mb-4 fw-bold">Upload Required Documents</h2>
 
     <div class="row g-3">
+      @if (!formData.student_id) {
       <div class="col-md-4">
-        <label>Student</label>
-        <select class="form-select" [(ngModel)]="formData.student_id" name="student_id" (change)="onStudentChange()">
+        <label class="text-danger fw-bold">Student (Admin Only)</label>
+        <select class="form-select border-danger" [(ngModel)]="formData.student_id" name="student_id"
+          (change)="onStudentChange()">
           <option value="">Select student</option>
           @for (student of students; track student.id) {
-            <option [value]="student.id">{{ student.full_name }}</option>
+          <option [value]="student.id">{{ student.full_name }}</option>
           }
         </select>
       </div>
+      }
 
       <div class="col-md-4">
         <label>Document Type</label>
         <select class="form-select" [(ngModel)]="formData.document_type" name="document_type">
           <option value="">Select type</option>
           @for (docType of documentTypes; track docType) {
-            <option [value]="docType">{{ docType }}</option>
+          <option [value]="docType">{{ docType }}</option>
           }
         </select>
       </div>
 
       <div class="col-md-4">
-        <label>Choose File</label>
-        <input type="file" class="form-control" (change)="onFileChange($event)">
+        <label>Choose File (Max 2MB)</label>
+        <input type="file" class="form-control" (change)="onFileChange($event)" accept=".pdf,.jpg,.jpeg,.png">
+        <small class="text-muted">Accepted formats: PDF, JPG, PNG</small>
       </div>
     </div>
 
-    <button class="btn btn-primary mt-3" (click)="upload()">Upload Document</button>
+    <button class="btn btn-primary mt-4 py-2 fw-bold" (click)="upload()">Upload Document</button>
 
     <hr>
 
-    <h5>Uploaded Documents</h5>
-    <table class="table table-bordered table-striped">
-      <thead class="table-dark">
-        <tr>
-          <th>ID</th>
-          <th>Type</th>
-          <th>File Name</th>
-          <th>Uploaded At</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (doc of documents; track doc.id) {
+    <h5 class="fw-bold mb-3">Uploaded Documents</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
           <tr>
-            <td>{{ doc.id }}</td>
-            <td>{{ doc.document_type }}</td>
-            <td>{{ doc.file_name }}</td>
-            <td>{{ doc.uploaded_at }}</td>
+            <th>Type</th>
+            <th>File Name</th>
+            <th>Uploaded At</th>
+            <th>Status</th>
           </tr>
-        }
-        @if (documents.length === 0) {
+        </thead>
+        <tbody>
+          @for (doc of documents; track doc.id) {
+          <tr>
+            <td><span class="badge bg-secondary">{{ doc.document_type }}</span></td>
+            <td><i class="bi bi-file-earmark-text me-2 text-primary"></i>{{ doc.file_name }}</td>
+            <td>{{ doc.uploaded_at | date:'medium' }}</td>
+            <td><span class="text-success fw-bold"><i class="bi bi-check-circle me-1"></i>Verified</span></td>
+          </tr>
+          }
+          @if (documents.length === 0) {
           <tr>
             <td colspan="4" class="text-center">No documents found</td>
           </tr>
-        }
-      </tbody>
-    </table>
+          }
+        </tbody>
+      </table>
+
+      @if (allDocumentsUploaded) {
+      <div class="alert alert-success mt-4">
+        <h5 class="fw-bold mb-1"><i class="bi bi-check-circle-fill me-2"></i>All Required Documents Uploaded</h5>
+        <p class="mb-3">You have successfully uploaded all 5 required documents. Please submit them for verification.
+        </p>
+        <button class="btn btn-success fw-bold px-4 py-2" (click)="submitDocuments()">SUBMIT DOCUMENTS</button>
+      </div>
+      } @else {
+      <div class="alert alert-warning mt-4">
+        <h6 class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i>Required Documents Checklist:</h6>
+        <ul class="mb-0">
+          @for (type of documentTypes; track type) {
+          <li>{{ type }}</li>
+          }
+        </ul>
+      </div>
+      }
+    </div>
+    }
   </div>
 </div>

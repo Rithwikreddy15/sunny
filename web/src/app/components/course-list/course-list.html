@@ -16,7 +16,7 @@
             <th>Duration</th>
             <th>Fees</th>
             <th>Seats</th>
-            <th>Eligibility</th>
+            <th>Instructor</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -29,7 +29,7 @@
               <td>{{ course.duration }}</td>
               <td>{{ course.fees }}</td>
               <td>{{ course.seats }}</td>
-              <td>{{ course.eligibility }}</td>
+              <td>{{ course.instructor }}</td>
               <td>
                 <a class="btn btn-warning btn-sm me-1" [routerLink]="['/courses/edit', course.id]">Edit</a>
                 <button class="btn btn-danger btn-sm" (click)="deleteCourse(course.id)">Delete</button>
