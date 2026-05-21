@@ -32,7 +32,12 @@ def ask_chatbot():
 
     # Status / Approval
     if "status" in query or "pending" in query or "approve" in query:
-        return jsonify({"answer": "Once you submit a course registration, it goes into 'Pending' status. Our administrative team reviews your profile and documents. If approved, you can download your official Offer Letter PDF."}), 200
+        answer_text = (
+            "Once you submit a course registration, it goes into 'Pending Review' status. "
+            "Our administrative team reviews your profile and documents. If approved, "
+            "the registration moves to 'Approved - Payment Pending' and the payment page becomes available."
+        )
+        return jsonify({"answer": answer_text}), 200
 
     # Support / Contact
     if "contact" in query or "support" in query or "help" in query:

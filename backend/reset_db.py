@@ -5,6 +5,7 @@ from models.course_model import Course
 from models.course_registration_model import CourseRegistration
 from models.admin_model import Admin
 from models.document_model import Document
+from models.payment_model import Payment
 
 from sqlalchemy import text
 
@@ -14,6 +15,7 @@ with app.app_context():
         conn.execute(text("DROP TABLE IF EXISTS admission_applications;"))
         conn.execute(text("DROP TABLE IF EXISTS document_uploads;"))
         conn.execute(text("DROP TABLE IF EXISTS course_drop_requests;"))
+        conn.execute(text("DROP TABLE IF EXISTS payments;"))
         conn.commit()
 
     db.drop_all()

@@ -26,7 +26,7 @@
   <div class="col-md-4 col-lg-2">
     <div class="card bg-warning text-dark shadow-sm border-0 h-100">
       <div class="card-body p-3 text-center">
-        <h6 class="opacity-75 mb-1 small">Pending</h6>
+        <h6 class="opacity-75 mb-1 small">Pending Review</h6>
         <h3 class="fw-bold mb-0">{{ summary?.pending_registrations || 0 }}</h3>
       </div>
     </div>
@@ -34,7 +34,7 @@
   <div class="col-md-4 col-lg-2">
     <div class="card bg-success text-white shadow-sm border-0 h-100">
       <div class="card-body p-3 text-center">
-        <h6 class="opacity-75 mb-1 small">Approved</h6>
+        <h6 class="opacity-75 mb-1 small">In Progress</h6>
         <h3 class="fw-bold mb-0">{{ summary?.approved_applications || 0 }}</h3>
       </div>
     </div>
@@ -44,6 +44,41 @@
       <div class="card-body p-3 text-center">
         <h6 class="opacity-75 mb-1 small">Rejected</h6>
         <h3 class="fw-bold mb-0">{{ summary?.rejected_registrations || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4 col-lg-3">
+    <div class="card bg-warning text-dark shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Pending Payments</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.pending_payments || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-3">
+    <div class="card bg-success text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Verified Payments</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.verified_payments || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-3">
+    <div class="card bg-danger text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Rejected Payments</h6>
+        <h3 class="fw-bold mb-0">{{ summary?.rejected_payments || 0 }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 col-lg-3">
+    <div class="card bg-info text-white shadow-sm border-0 h-100">
+      <div class="card-body p-3 text-center">
+        <h6 class="opacity-75 mb-1 small">Total Revenue</h6>
+        <h3 class="fw-bold mb-0">${{ summary?.total_revenue || 0 }}</h3>
       </div>
     </div>
   </div>

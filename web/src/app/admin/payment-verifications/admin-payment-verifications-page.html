@@ -1,0 +1,59 @@
+<div class="container mt-5">
+  <div class="card shadow-sm border-0 p-4">
+    <h2 class="fw-bold mb-4">Payment Verifications</h2>
+
+    @if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+    @if (successMessage) {
+    <div class="alert alert-success">{{ successMessage }}</div>
+    }
+
+    @if (payments.length === 0) {
+    <div class="text-center text-muted py-5">No payment verification requests found.</div>
+    } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Registration</th>
+            <th>Transaction</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+            <th>Admin Remarks</th>
+            <th>Submitted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (payment of payments; track payment.id) {
+          <tr>
+            <td>{{ payment.id }}</td>
+            <td>{{ payment.student_name }}</td>
+            <td>{{ payment.course_name }}</td>
+            <td>{{ payment.registration_id }}</td>
+            <td>{{ payment.transaction_id }}</td>
+            <td>${{ payment.amount_paid }}</td>
+            <td>{{ payment.payment_method }}</td>
+            <td>{{ payment.payment_status }}</td>
+            <td>
+              <input class="form-control form-control-sm" type="text" [(ngModel)]="payment.admin_remarks" placeholder="Add remarks" />
+            </td>
+            <td>{{ payment.submitted_at | date:'short' }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-info me-1" type="button" (click)="openScreenshot(payment)">View Screenshot</button>
+              <button class="btn btn-sm btn-success me-1" type="button" (click)="verify(payment)">Verify</button>
+              <button class="btn btn-sm btn-danger" type="button" (click)="reject(payment)">Reject</button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+  </div>
+</div>

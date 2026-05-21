@@ -101,13 +101,22 @@
         </div>
         <div class="card-body">
           @for (reg of registrations; track reg.id) {
-          <div class="border rounded p-3 mb-3" [class.border-success]="reg.registration_status === 'Approved'"
-            [class.border-danger]="reg.registration_status === 'Rejected'">
+          <div class="border rounded p-3 mb-3"
+            [class.border-warning]="reg.registration_status === 'Pending Review'"
+            [class.border-info]="reg.registration_status === 'Approved - Payment Pending'"
+            [class.border-primary]="reg.registration_status === 'Payment Submitted'"
+            [class.border-success]="reg.registration_status === 'Fully Approved'"
+            [class.border-danger]="reg.registration_status === 'Rejected'"
+            [class.border-secondary]="reg.registration_status === 'Dropped'">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <h6 class="fw-bold mb-0">{{ reg.course_name }}</h6>
-              <span class="badge" [class.bg-warning]="reg.registration_status === 'Pending'"
-                [class.bg-success]="reg.registration_status === 'Approved'"
-                [class.bg-danger]="reg.registration_status === 'Rejected'">
+              <span class="badge"
+                [class.bg-warning]="reg.registration_status === 'Pending Review'"
+                [class.bg-info]="reg.registration_status === 'Approved - Payment Pending'"
+                [class.bg-primary]="reg.registration_status === 'Payment Submitted'"
+                [class.bg-success]="reg.registration_status === 'Fully Approved'"
+                [class.bg-danger]="reg.registration_status === 'Rejected'"
+                [class.bg-secondary]="reg.registration_status === 'Dropped'">
                 {{ reg.registration_status }}
               </span>
             </div>
@@ -117,25 +126,34 @@
             <p class="small bg-light p-2 rounded"><strong>Admin Remarks:</strong> {{ reg.remarks }}</p>
             }
 
-            @if (reg.registration_status === 'Pending') {
+            @if (reg.registration_status === 'Pending Review') {
             <div class="mb-3">
               <label class="form-label small">Add Remarks</label>
               <input type="text" class="form-control form-control-sm" [(ngModel)]="reg.tempRemarks"
                 placeholder="Optional comments...">
             </div>
             <div class="d-flex gap-2">
-              <button class="btn btn-success btn-sm flex-grow-1"
-                (click)="reg.remarks = reg.tempRemarks; updateRegistrationStatus(reg, 'Approved')">Approve</button>
+              <button type="button" class="btn btn-success btn-sm flex-grow-1"
+                (click)="reg.remarks = reg.tempRemarks; updateRegistrationStatus(reg, 'Approved - Payment Pending')">Approve</button>
               <button class="btn btn-danger btn-sm flex-grow-1"
                 (click)="reg.remarks = reg.tempRemarks; updateRegistrationStatus(reg, 'Rejected')">Reject</button>
             </div>
             } @else {
             <div class="alert mt-3 mb-0 fw-bold text-center"
-              [class.alert-success]="reg.registration_status === 'Approved'"
-              [class.alert-danger]="reg.registration_status === 'Rejected'">
-              <i class="bi" [class.bi-check-circle-fill]="reg.registration_status === 'Approved'"
-                [class.bi-x-circle-fill]="reg.registration_status === 'Rejected'" class="me-2"></i>
-              {{ reg.registration_status === 'Approved' ? 'APPROVED SUCCESSFULLY' : 'REJECTED' }}
+              [class.alert-warning]="reg.registration_status === 'Pending Review'"
+              [class.alert-info]="reg.registration_status === 'Approved - Payment Pending'"
+              [class.alert-primary]="reg.registration_status === 'Payment Submitted'"
+              [class.alert-success]="reg.registration_status === 'Fully Approved'"
+              [class.alert-danger]="reg.registration_status === 'Rejected'"
+              [class.alert-secondary]="reg.registration_status === 'Dropped'">
+              <i class="bi me-2"
+                [class.bi-hourglass-split]="reg.registration_status === 'Pending Review'"
+                [class.bi-cash-coin]="reg.registration_status === 'Approved - Payment Pending'"
+                [class.bi-file-earmark-check]="reg.registration_status === 'Payment Submitted'"
+                [class.bi-check-circle-fill]="reg.registration_status === 'Fully Approved'"
+                [class.bi-x-circle-fill]="reg.registration_status === 'Rejected'"
+                [class.bi-trash]="reg.registration_status === 'Dropped'"></i>
+              {{ getStatusDisplayText(reg.registration_status) }}
             </div>
             }
           </div>

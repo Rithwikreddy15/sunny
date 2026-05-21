@@ -16,6 +16,7 @@ export class StudentDashboard implements OnInit {
   student: any = null;
   registrations: any[] = [];
   dropRequestMessage = '';
+  paymentNotice = '';
 
   step1Completed = false;
   step2Completed = false;
@@ -60,6 +61,7 @@ export class StudentDashboard implements OnInit {
         if (Array.isArray(res) && res.length > 0) {
           this.registrations = res;
           this.step3Completed = true;
+          this.updatePaymentNotice();
         }
       }
     });
@@ -101,5 +103,26 @@ export class StudentDashboard implements OnInit {
     if (this.step2Completed) completed += 33;
     if (this.step3Completed) completed += 34;
     return completed;
+  }
+
+  updatePaymentNotice(): void {
+    if (!Array.isArray(this.registrations)) {
+      this.paymentNotice = '';
+      return;
+    }
+
+    const pendingPayment = this.registrations.find((reg: any) => reg.registration_status === 'Approved - Payment Pending');
+    const submittedPayment = this.registrations.find((reg: any) => reg.registration_status === 'Payment Submitted');
+    const fullyApproved = this.registrations.find((reg: any) => reg.registration_status === 'Fully Approved');
+
+    if (pendingPayment) {
+      this.paymentNotice = 'Please complete course payment. Visit the Payments section to upload proof.';
+    } else if (submittedPayment) {
+      this.paymentNotice = 'Payment submitted successfully. Verification is pending.';
+    } else if (fullyApproved) {
+      this.paymentNotice = 'Registration fully approved. You can download your offer letter from applications.';
+    } else {
+      this.paymentNotice = '';
+    }
   }
 }

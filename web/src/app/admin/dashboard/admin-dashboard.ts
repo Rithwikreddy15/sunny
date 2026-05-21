@@ -35,7 +35,7 @@ export class AdminDashboard implements AfterViewInit {
     new Chart(canvas, {
       type: 'bar',
       data: {
-        labels: ['Students', 'Courses', 'Registrations', 'Pending', 'Approved', 'Rejected'],
+        labels: ['Students', 'Courses', 'Registrations', 'Pending Review', 'Payment Pending/Verified', 'Rejected'],
         datasets: [{
           label: 'Platform Metrics',
           data: [

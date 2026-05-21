@@ -110,4 +110,25 @@ export class StudentDetails implements OnInit {
     });
   }
 
+  getStatusDisplayText(status: string): string {
+    switch (status) {
+      case 'Pending Review':
+        return 'PENDING REVIEW';
+      case 'Approved - Payment Pending':
+        return 'APPROVED - AWAITING PAYMENT';
+      case 'Payment Submitted':
+        return 'PAYMENT SUBMITTED FOR VERIFICATION';
+      case 'Payment Verified':
+        return 'PAYMENT VERIFIED';
+      case 'Fully Approved':
+        return 'FULLY APPROVED - OFFER LETTER READY';
+      case 'Rejected':
+        return 'REJECTED';
+      case 'Dropped':
+        return 'DROPPED';
+      default:
+        return status;
+    }
+  }
+
 }

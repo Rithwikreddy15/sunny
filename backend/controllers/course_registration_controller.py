@@ -6,26 +6,34 @@ from models.course_registration_model import CourseRegistration
 from models.student_model import Student
 from models.course_model import Course
 from models.activity_log_model import ActivityLog
+from models.payment_model import Payment
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
-VALID_REGISTRATION_STATUSES = {'Pending', 'Approved', 'Rejected'}
+VALID_REGISTRATION_STATUSES = {
+    'Pending Review',
+    'Approved - Payment Pending',
+    'Payment Submitted',
+    'Payment Verified',
+    'Fully Approved',
+    'Rejected',
+    'Dropped'
+}
 
 
 def generate_pdf_buffer(student, course, registration):
     buffer = io.BytesIO()
     c = canvas.Canvas(buffer, pagesize=letter)
 
-    # Title
     c.setFont("Helvetica-Bold", 24)
     c.drawString(100, 750, "Online Course Registration System")
 
-    # Subtitle depending on status
     c.setFont("Helvetica-Bold", 16)
-    if registration.registration_status == 'Approved':
+    if registration.registration_status == 'Fully Approved':
         c.drawString(100, 710, "OFFER LETTER - Registration Approved")
         c.setFont("Helvetica-Oblique", 12)
-        msg = "Congratulations! Your registration has been approved."
+        msg = ("Congratulations! Your registration has been "
+               "approved and payment verified.")
         c.drawString(100, 690, msg)
     else:
         msg = "Course Registration Submitted Successfully"
@@ -51,7 +59,7 @@ def generate_pdf_buffer(student, course, registration):
     c.drawString(120, 430, f"Duration: {course.duration}")
     c.drawString(120, 410, f"Fees: ${course.fees}")
 
-    if registration.registration_status == 'Approved':
+    if registration.registration_status == 'Fully Approved':
         c.drawString(100, 200, "_________________________")
         c.drawString(100, 180, "Authorized Administrator Signature")
 
@@ -108,7 +116,9 @@ def create_registration():
         CourseRegistration.student_id == student_id,
         CourseRegistration.course_id == course_id,
         CourseRegistration.registration_status.in_(
-            ['Pending', 'Approved'])
+            ['Pending Review', 'Approved - Payment Pending',
+             'Payment Submitted', 'Payment Verified', 'Fully Approved']
+        )
     ).first()
     if existing:
         msg = "You are already registered for this course"
@@ -117,7 +127,7 @@ def create_registration():
     registration = CourseRegistration(
         student_id=student_id,
         course_id=course_id,
-        registration_status='Pending'
+        registration_status='Pending Review'
     )
 
     db.session.add(registration)
@@ -161,15 +171,25 @@ def get_registrations():
             if reg.registration_date else None
         approved_at = reg.approved_at.isoformat() \
             if reg.approved_at else None
+        latest_payment = Payment.query.filter_by(
+            registration_id=reg.id
+        ).order_by(Payment.id.desc()).first()
+        payment_status = (
+            latest_payment.payment_status if latest_payment else None
+        )
         response.append({
             "id": reg.id,
             "student_id": reg.student_id,
-            "student_name": reg.student.full_name if reg.student else None,
+            "student_name": reg.student.full_name if reg.student
+            else None,
             "course_id": reg.course_id,
-            "course_name": reg.course.course_name if reg.course else None,
+            "course_name": reg.course.course_name if reg.course
+            else None,
+            "course_fee": reg.course.fees if reg.course else None,
             "registration_status": reg.registration_status,
             "registration_date": reg_date,
             "approved_at": approved_at,
+            "payment_status": payment_status,
             "admin_remarks": reg.admin_remarks,
             "remarks": reg.remarks
         })
@@ -185,17 +205,28 @@ def get_registration_by_id(registration_id):
 
     reg_date = reg.registration_date.isoformat() \
         if reg.registration_date else None
-    approved_at = reg.approved_at.isoformat() if reg.approved_at else None
+    approved_at = reg.approved_at.isoformat() if reg.approved_at \
+        else None
+    latest_payment = Payment.query.filter_by(
+        registration_id=reg.id
+    ).order_by(Payment.id.desc()).first()
+    payment_status = (
+        latest_payment.payment_status if latest_payment else None
+    )
 
     return jsonify({
         "id": reg.id,
         "student_id": reg.student_id,
-        "student_name": reg.student.full_name if reg.student else None,
+        "student_name": reg.student.full_name if reg.student
+        else None,
         "course_id": reg.course_id,
-        "course_name": reg.course.course_name if reg.course else None,
+        "course_name": reg.course.course_name if reg.course
+        else None,
+        "course_fee": reg.course.fees if reg.course else None,
         "registration_status": reg.registration_status,
         "registration_date": reg_date,
         "approved_at": approved_at,
+        "payment_status": payment_status,
         "admin_remarks": reg.admin_remarks,
         "remarks": reg.remarks
     }), 200
@@ -208,17 +239,26 @@ def update_registration(registration_id):
         return jsonify({"success": False, "message": msg}), 404
 
     data = request.get_json() or {}
-    new_status = data.get('registration_status', reg.registration_status)
+    new_status = data.get(
+        'registration_status',
+        data.get('application_status', reg.registration_status)
+    )
     remarks = data.get('remarks', reg.remarks)
     admin_remarks = data.get('admin_remarks', reg.admin_remarks)
+
+    if new_status == 'Approved':
+        new_status = 'Approved - Payment Pending'
 
     if new_status not in VALID_REGISTRATION_STATUSES:
         msg = "Invalid registration_status"
         return jsonify({"success": False, "message": msg}), 400
 
-    # If approving, check seat availability
-    if new_status == 'Approved' and \
-            reg.registration_status != 'Approved':
+    approval_statuses = {
+        'Approved - Payment Pending', 'Payment Submitted',
+        'Payment Verified', 'Fully Approved'
+    }
+    if new_status in approval_statuses and \
+            reg.registration_status not in approval_statuses:
         course = Course.query.get(reg.course_id)
         if course.available_seats <= 0:
             return jsonify({
@@ -226,11 +266,10 @@ def update_registration(registration_id):
                 "message": "No seats available for this course"
             }), 400
 
-        # Reduce available seats
         course.available_seats -= 1
-        reg.approved_at = datetime.now()
+        if not reg.approved_at:
+            reg.approved_at = datetime.now()
 
-        # Log approval activity
         log_activity(
             action='approved',
             entity_type='registration',
@@ -254,6 +293,13 @@ def download_registration_pdf(registration_id):
     if not reg:
         msg = "Registration not found"
         return jsonify({"success": False, "message": msg}), 404
+
+    if reg.registration_status != 'Fully Approved':
+        return jsonify({
+            "success": False,
+            "message": ("Offer letter is available only after "
+                        "payment verification and final approval")
+        }), 400
 
     student = Student.query.get(reg.student_id)
     course = Course.query.get(reg.course_id)

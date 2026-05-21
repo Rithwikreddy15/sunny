@@ -15,6 +15,7 @@
               <th>Student</th>
               <th>Course</th>
               <th>Status</th>
+              <th>Payment</th>
               <th>Date</th>
               @if (role === 'student') {
                 <th>Actions</th>
@@ -29,16 +30,21 @@
                 <td>{{ app.course_name }}</td>
                 <td>
                   <span class="badge" 
-                    [class.bg-warning]="app.registration_status === 'Pending'"
-                    [class.bg-success]="app.registration_status === 'Approved'"
-                    [class.bg-danger]="app.registration_status === 'Rejected'">
+                    [class.bg-warning]="app.registration_status === 'Pending Review'"
+                    [class.bg-info]="app.registration_status === 'Approved - Payment Pending'"
+                    [class.bg-purple]="app.registration_status === 'Payment Submitted'"
+                    [class.bg-primary]="app.registration_status === 'Payment Verified'"
+                    [class.bg-success]="app.registration_status === 'Fully Approved'"
+                    [class.bg-danger]="app.registration_status === 'Rejected'"
+                    [class.bg-secondary]="app.registration_status === 'Dropped'">
                     {{ app.registration_status }}
                   </span>
                 </td>
+                <td>{{ app.payment_status || '-' }}</td>
                 <td>{{ app.registration_date | date:'shortDate' }}</td>
                 @if (role === 'student') {
                   <td>
-                    @if (app.registration_status === 'Approved') {
+                    @if (app.registration_status === 'Fully Approved') {
                       <button class="btn btn-outline-primary btn-sm" (click)="downloadPdf(app.id)" title="Download Offer Letter">
                         <i class="bi bi-file-earmark-pdf"></i> Download Offer Letter
                       </button>

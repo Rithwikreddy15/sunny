@@ -1,0 +1,163 @@
+<div class="container mt-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 p-4 mb-4">
+        <h2 class="fw-bold mb-3">Payments</h2>
+        <p class="text-muted">Use the bank or UPI details below to complete your payment, then upload proof for manual verification.</p>
+
+        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+        <div *ngIf="message" class="alert alert-success">{{ message }}</div>
+
+        <div class="mb-4">
+          <h5 class="mb-3">Available Registrations</h5>
+          <div class="list-group">
+            <button *ngFor="let reg of registrations" type="button" class="list-group-item list-group-item-action"
+              [class.active]="selectedRegistration?.id === reg.id"
+              (click)="selectRegistration(reg)">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <strong>{{ reg.course_name }}</strong>
+                  <div class="text-muted small">Registration #{{ reg.id }}</div>
+                </div>
+                <span class="badge"
+                  [class.bg-warning]="reg.registration_status === 'Approved - Payment Pending'"
+                  [class.bg-purple]="reg.registration_status === 'Payment Submitted'"
+                  [class.bg-primary]="reg.registration_status === 'Payment Verified'"
+                  [class.bg-success]="reg.registration_status === 'Fully Approved'"
+                  [class.bg-secondary]="reg.registration_status === 'Rejected' || reg.registration_status === 'Dropped'"
+                  [class.bg-info]="reg.registration_status === 'Pending Review'">
+                  {{ reg.registration_status || 'Pending Review' }}
+                </span>
+              </div>
+            </button>
+            <div *ngIf="registrations.length === 0" class="text-muted py-3">No registrations available for payment.</div>
+          </div>
+        </div>
+
+        <div *ngIf="selectedRegistration">
+          <div class="mb-4">
+            <h5>Selected Course</h5>
+            <p class="mb-1"><strong>{{ selectedRegistration.course_name }}</strong></p>
+            <p class="mb-1">Registration ID: {{ selectedRegistration.id }}</p>
+            <p class="mb-1">Course Fee: ${{ selectedRegistration.course_fee || 'N/A' }}</p>
+            <p>Status: <span class="badge"
+                [class.bg-warning]="selectedRegistration.registration_status === 'Approved - Payment Pending'"
+                [class.bg-purple]="selectedRegistration.registration_status === 'Payment Submitted'"
+                [class.bg-primary]="selectedRegistration.registration_status === 'Payment Verified'"
+                [class.bg-success]="selectedRegistration.registration_status === 'Fully Approved'"
+                [class.bg-secondary]="selectedRegistration.registration_status === 'Rejected' || selectedRegistration.registration_status === 'Dropped'"
+                [class.bg-info]="selectedRegistration.registration_status === 'Pending Review'">
+                {{ selectedRegistration.registration_status || 'Pending Review' }}
+              </span>
+            </p>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="card p-3 h-100">
+                <h6>Bank Details</h6>
+                <p class="mb-1"><strong>Bank Name:</strong> {{ bankDetails.bankName }}</p>
+                <p class="mb-1"><strong>Account Holder:</strong> {{ bankDetails.accountHolder }}</p>
+                <p class="mb-1"><strong>Account Number:</strong> {{ bankDetails.accountNumber }}</p>
+                <p class="mb-0"><strong>IFSC:</strong> {{ bankDetails.ifsc }}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card p-3 h-100">
+                <h6>UPI Details</h6>
+                <p class="mb-0"><strong>UPI ID:</strong> {{ upiDetails.upiId }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="canSubmitPayment()" class="card p-4 mb-4">
+            <h5 class="mb-3">Payment Proof Submission</h5>
+            <div class="mb-3">
+              <label class="form-label">Transaction ID</label>
+              <input class="form-control" type="text" [(ngModel)]="transactionId" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Payment Method</label>
+              <select class="form-select" [(ngModel)]="paymentMethod">
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Amount Paid</label>
+              <input class="form-control" type="number" [(ngModel)]="amountPaid" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Payment Screenshot</label>
+              <input class="form-control" type="file" id="paymentScreenshot" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Remarks (optional)</label>
+              <textarea class="form-control" rows="3" [(ngModel)]="remarks"></textarea>
+            </div>
+            <button class="btn btn-primary" type="button" (click)="submitPayment()">I HAVE COMPLETED PAYMENT</button>
+          </div>
+
+          <div *ngIf="!canSubmitPayment() && selectedRegistration.registration_status === 'Payment Submitted'" class="alert alert-info">
+            Payment proof submitted successfully. Waiting for verification.
+          </div>
+          <div *ngIf="!canSubmitPayment() && selectedRegistration.registration_status === 'Fully Approved'" class="alert alert-success">
+            Payment verified. Your registration is fully approved.
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <h5 class="mb-3">Payment History</h5>
+          <div *ngIf="paymentHistory.length === 0" class="text-muted">No payment submissions found.</div>
+          <div *ngIf="paymentHistory.length > 0" class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Registration</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let payment of paymentHistory">
+                  <td>{{ payment.id }}</td>
+                  <td>{{ payment.registration_id }}</td>
+                  <td>${{ payment.amount_paid }}</td>
+                  <td>{{ payment.payment_status }}</td>
+                  <td>
+                    <button *ngIf="payment.payment_status === 'Verified'" class="btn btn-sm btn-outline-primary" type="button" (click)="downloadReceipt(payment)">Download Receipt</button>
+                    <span *ngIf="payment.payment_status !== 'Verified'" class="text-muted">Awaiting verification</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 p-4">
+        <h5 class="fw-bold mb-3">Payment Status</h5>
+        <div class="mb-3">
+          <p class="mb-1">Select a registration to view payment details and submit proof.</p>
+          <div *ngIf="selectedRegistration">
+            <p class="fw-bold mb-0">Current Status:</p>
+            <span class="badge bg-secondary">{{ selectedRegistration.registration_status }}</span>
+          </div>
+        </div>
+        <div class="border-top pt-3">
+          <h6 class="mb-2">How it works</h6>
+          <ul class="small mb-0">
+            <li>Student pays externally using the details above.</li>
+            <li>Upload the screenshot and transaction details.</li>
+            <li>Admin will verify the payment manually.</li>
+            <li>Offer letter is released after verification.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

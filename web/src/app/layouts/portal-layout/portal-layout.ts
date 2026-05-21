@@ -27,10 +27,12 @@ export class PortalLayout implements OnInit {
   }
 
   private checkApprovedRegistrations(studentId: number) {
-    const url = `http://127.0.0.1:5000/registrations?student_id=${studentId}&registration_status=Approved`;
+    const url = `http://127.0.0.1:5000/registrations?student_id=${studentId}`;
     this.http.get<any[]>(url).subscribe({
       next: (data) => {
-        this.showDropCourseMenu = Array.isArray(data) && data.length > 0;
+        this.showDropCourseMenu = Array.isArray(data) && data.some((reg) =>
+          ['Approved - Payment Pending', 'Payment Submitted', 'Payment Verified', 'Fully Approved'].includes(reg.registration_status)
+        );
       },
       error: () => {
         this.showDropCourseMenu = false;
@@ -71,6 +73,7 @@ export class PortalLayout implements OnInit {
         { label: 'Students', path: 'students' },
         { label: 'Courses', path: 'courses' },
         { label: 'Registrations', path: 'applications' },
+        { label: 'Payment Verifications', path: 'payment-verifications' },
         { label: 'Course Drop Requests', path: 'drop-requests' },
         { label: 'Reports', path: 'reports' },
         { label: 'Settings', path: 'dashboard' }
@@ -82,7 +85,8 @@ export class PortalLayout implements OnInit {
       { label: 'Personal Details', path: 'dashboard' },
       { label: 'Upload Documents', path: 'documents' },
       { label: 'Register Course', path: 'apply-course' },
-      { label: 'My Registrations', path: 'applications' }
+      { label: 'My Registrations', path: 'applications' },
+      { label: 'Payments', path: 'payments' }
     ];
 
     if (this.showDropCourseMenu) {

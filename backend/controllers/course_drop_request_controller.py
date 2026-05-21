@@ -33,15 +33,26 @@ def create_drop_request():
     if registration.student_id != student_id:
         return jsonify({"success": False, "message": "This registration does not belong to the specified student"}), 403
 
-    if registration.registration_status != 'Approved':
-        return jsonify({"success": False, "message": "Only approved registrations can be dropped"}), 400
+    if registration.registration_status not in {
+        'Approved - Payment Pending',
+        'Payment Submitted',
+        'Payment Verified',
+        'Fully Approved'
+    }:
+        return jsonify({
+            "success": False,
+            "message": "Only approved registrations can be dropped"
+        }), 400
 
     pending_request = CourseDropRequest.query.filter_by(
         course_registration_id=course_registration_id,
         status='Pending'
     ).first()
     if pending_request:
-        return jsonify({"success": False, "message": "A drop request for this registration is already pending"}), 400
+        return jsonify({
+            "success": False,
+            "message": "A drop request for this registration is already pending"
+        }), 400
 
     drop_request = CourseDropRequest(
         student_id=student_id,

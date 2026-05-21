@@ -55,9 +55,13 @@ export class StudentDropCourse implements OnInit {
     }
 
     this.loading = true;
-    this.applicationService.getApplications(studentId, 'Approved').subscribe({
+    this.applicationService.getApplications(studentId).subscribe({
       next: (res: any) => {
-        this.approvedRegistrations = Array.isArray(res) ? res : [];
+        const allRegs = Array.isArray(res) ? res : [];
+        this.approvedRegistrations = allRegs.filter((reg: any) =>
+          ['Approved - Payment Pending', 'Payment Submitted', 'Payment Verified', 'Fully Approved']
+            .includes(reg.registration_status)
+        );
         this.loading = false;
       },
       error: () => {

@@ -57,7 +57,7 @@ export class ApplicationList implements OnInit {
   updateStatus(application: any, status: string) {
     const payload = {
       application_status: status,
-      payment_status: application.payment_status || 'Pending',
+      payment_status: application.payment_status || null,
       remarks: application.remarks || ''
     };
 

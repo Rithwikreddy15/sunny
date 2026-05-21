@@ -32,15 +32,20 @@
             <td class="fw-bold">#{{ reg.id }}</td>
             <td>{{ reg.course_name }}</td>
             <td>
-              <span class="badge" [class.bg-warning]="reg.registration_status === 'Pending'"
-                [class.bg-success]="reg.registration_status === 'Approved'"
-                [class.bg-danger]="reg.registration_status === 'Rejected'">
+              <span class="badge"
+                [class.bg-warning]="reg.registration_status === 'Pending Review'"
+                [class.bg-info]="reg.registration_status === 'Approved - Payment Pending'"
+                [class.bg-purple]="reg.registration_status === 'Payment Submitted'"
+                [class.bg-primary]="reg.registration_status === 'Payment Verified'"
+                [class.bg-success]="reg.registration_status === 'Fully Approved'"
+                [class.bg-danger]="reg.registration_status === 'Rejected'"
+                [class.bg-secondary]="reg.registration_status === 'Dropped'">
                 {{ reg.registration_status }}
               </span>
             </td>
             <td>{{ reg.registration_date | date:'mediumDate' }}</td>
             <td>
-              @if (reg.registration_status === 'Approved') {
+              @if (reg.registration_status === 'Fully Approved') {
               <a [href]="'http://127.0.0.1:5000/api/applications/' + reg.id + '/pdf'" target="_blank"
                 class="btn btn-outline-success btn-sm fw-bold">
                 <i class="bi bi-file-earmark-pdf-fill me-1"></i>

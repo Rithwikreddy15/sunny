@@ -54,6 +54,11 @@ class Student(db.Model):
         'Document',
         cascade='all, delete-orphan'
     )
+    payments = db.relationship(
+        'Payment',
+        back_populates='student',
+        cascade='all, delete-orphan'
+    )
 
     created_at = db.Column(db.DateTime, server_default=db.func.now())
 
